@@ -108,7 +108,7 @@ The free tool works without an account. Accounts keep a Pro key and the free cli
 2. **Captions:** a hook title per clip (editable). Optional speech subtitles use a small Whisper model (`Xenova/whisper-tiny.en`, ~40 MB, downloaded once) in a Web Worker; text is editable before rendering.
 3. **Render:** draws each frame to a 1080×1920 canvas (full frame with blurred fill, or smart crop that follows the action) and records it with `MediaRecorder` in real time.
 
-Free limits: 3 clips a month, up to 3 clips per video, clips up to 45 seconds, a small "made with reelmygame" watermark. Works best in Chrome or Edge on a computer.
+Free limits: 5 clips a month, up to 3 clips per video, clips up to 45 seconds, a small "made with reelmygame" watermark. Works best in Chrome or Edge on a computer.
 
 ## Updating the claude.ai page
 

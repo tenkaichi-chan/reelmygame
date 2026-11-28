@@ -87,10 +87,12 @@ button[disabled] { opacity: .6; cursor: progress; }
 (function () {
   const $ = (id) => document.getElementById(id);
   const signup = /\/signup\/?$/.test(location.pathname) || new URLSearchParams(location.search).get("mode") === "signup";
+  const qs = new URLSearchParams(location.search);
+  const inTab = qs.get("tab") === "1";   // opened from the tool in a new tab: don't navigate away, send them back
   const next = (() => { const n = new URLSearchParams(location.search).get("next") || "/try"; return /^\/[^/\\]/.test(n) || n === "/" ? n : "/try"; })();
   document.title = (signup ? "Sign up" : "Log in") + " · Bagu";
   $("title").textContent = signup ? "Create your account" : "Log in";
-  $("lede").textContent = signup ? "Free. Keeps your Pro key and clip count on every device." : "Welcome back.";
+  $("lede").textContent = signup ? "Free. Gives you 5 free clips a month and keeps your Pro key on every device." : "Welcome back.";
   $("go").textContent = signup ? "Create account" : "Log in";
   $(signup ? "tabSignup" : "tabLogin").setAttribute("aria-current", "page");
   $("password").autocomplete = signup ? "new-password" : "current-password";
@@ -101,6 +103,20 @@ button[disabled] { opacity: .6; cursor: progress; }
   $("tabSignup").href = "/signup" + q.replace(/([?&])mode=signup&?/, "$1").replace(/[?&]$/, "");
 
   const say = (t, k) => { $("msg").textContent = t; $("msg").className = "msg" + (k ? " " + k : ""); };
+  function goNext(msg) {
+    if (inTab) { say(msg + " You can close this tab and go back to Bagu: your video is still there.", "ok"); setTimeout(() => { try { window.close(); } catch (_) {} }, 1800); return; }
+    say(msg + " Taking you back…", "ok"); setTimeout(() => location.href = next, 600);
+  }
+  // email-confirmation link: /login?verify=TOKEN
+  const verifyToken = qs.get("verify");
+  if (verifyToken) {
+    say("Confirming your email…");
+    fetch("/api/auth", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "verify_confirm", token: verifyToken }) })
+      .then(r => r.json()).then(d => {
+        if (d && d.ok) { say("Email confirmed. Your free clips are unlocked. Taking you to the tool…", "ok"); setTimeout(() => location.href = "/try", 1200); }
+        else say((d && d.error) || "This link didn't work. Log in and ask for a new one.", "err");
+      }).catch(() => say("Couldn't reach Bagu. Check your connection and try again.", "err"));
+  }
   $("showPw").addEventListener("click", () => {
     const p = $("password"), show = p.type === "password";
     p.type = show ? "text" : "password"; $("showPw").textContent = show ? "Hide" : "Show"; $("showPw").setAttribute("aria-pressed", String(show));
@@ -125,14 +141,13 @@ button[disabled] { opacity: .6; cursor: progress; }
       const r = await fetch("/api/auth", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "google", credential: resp.credential }) });
       const d = await r.json().catch(() => null);
       if (!d || !d.ok) { say((d && d.error) || "Google sign-in didn't work. Try again.", "err"); return; }
-      say("Signed in as " + d.user.email + ". Taking you back…", "ok");
-      setTimeout(() => location.href = next, 500);
+      goNext("Signed in as " + d.user.email + ".");
     } catch (_) { say("Couldn't reach Bagu. Check your connection and try again.", "err"); }
   }
 
   // already logged in? go straight on
   fetch("/api/auth", { method: "POST", headers: { "Content-Type": "application/json" }, body: '{"action":"me"}' })
-    .then(r => r.json()).then(d => { if (d && d.user) { say("You're logged in as " + d.user.email + ". Taking you back…", "ok"); setTimeout(() => location.href = next, 700); } }).catch(() => {});
+    .then(r => r.json()).then(d => { if (d && d.user && !verifyToken) goNext("You're logged in as " + d.user.email + "."); }).catch(() => {});
 
   $("form").addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -145,8 +160,11 @@ button[disabled] { opacity: .6; cursor: progress; }
       const r = await fetch("/api/auth", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: signup ? "signup" : "login", email, password }) });
       const d = await r.json().catch(() => null);
       if (!d || !d.ok) { say((d && d.error) || "Something went wrong. Try again.", "err"); return; }
-      say(signup ? "Account created. Taking you to the tool…" : "Logged in. Taking you back…", "ok");
-      setTimeout(() => location.href = next, 500);
+      if (signup && d.user && !d.user.verified) {
+        say(d.verifySent ? "Account created. We sent a confirmation link to " + d.user.email + ". Click it to unlock your free clips (check spam too)." : "Account created. Go back to the tool and press \"Send it again\" to get your confirmation link.", "ok");
+        return;
+      }
+      goNext(signup ? "Account created." : "Logged in.");
     } catch (_) { say("Couldn't reach Bagu. Check your connection and try again.", "err"); }
     finally { $("go").disabled = false; }
   });

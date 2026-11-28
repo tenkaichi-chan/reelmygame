@@ -24,7 +24,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://bagu.in/try">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Bagu","url":"https://bagu.in/try","applicationCategory":"MultimediaApplication","operatingSystem":"Any (runs in the browser; works best in Chrome or Edge on a computer)","browserRequirements":"Requires a modern browser with video support","description":"Drop in a gameplay recording and get vertical, captioned clips for YouTube Shorts and TikTok. Free, in your browser, nothing uploaded.","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","description":"3 clips a month free, small watermark, no signup"},"publisher":{"@type":"Organization","@id":"https://bagu.in/#org","name":"Bagu"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Bagu","url":"https://bagu.in/try","applicationCategory":"MultimediaApplication","operatingSystem":"Any (runs in the browser; works best in Chrome or Edge on a computer)","browserRequirements":"Requires a modern browser with video support","description":"Drop in a gameplay recording and get vertical, captioned clips for YouTube Shorts and TikTok. Free, in your browser, nothing uploaded.","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","description":"5 clips a month free, small watermark, free account"},"publisher":{"@type":"Organization","@id":"https://bagu.in/#org","name":"Bagu"}}</script>
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -235,13 +235,13 @@ footer a { color: inherit; }
   <header class="intro">
     <h1>Turn your gameplay into <span class="grad">Shorts</span></h1>
     <p>Drop in a recording of your game. Bagu finds the loudest, most action-packed moments and cuts them into vertical clips with a hook caption, ready for YouTube Shorts and TikTok.</p>
-    <div class="badges"><span>Runs in your browser</span><span>Your video is never uploaded</span><span>Free: 3 clips a month</span></div>
+    <div class="badges"><span>Runs in your browser</span><span>Your video is never uploaded</span><span>Free: 5 clips a month</span></div>
   </header>
 
   <!-- PLAN BAR -->
   <section class="panel probar" id="proBar" aria-label="Your plan">
     <div class="pb-row">
-      <div class="pb-status"><span class="plan-chip" id="planChip">FREE</span><span id="planText">3 free clips a month, with a small watermark.</span></div>
+      <div class="pb-status"><span class="plan-chip" id="planChip">FREE</span><span id="planText">5 free clips a month with a free account, small watermark.</span></div>
       <div class="pb-actions" id="pbFree"><a class="btn sm" href="/#pricing">Get Pro</a><button class="btn sm ghost" id="haveKey" type="button" aria-expanded="false" aria-controls="keyForm">I have a key</button></div>
       <div class="pb-actions" id="pbPro" hidden><a class="btn sm" id="buyTopup" href="#" target="_blank" rel="noopener" hidden>+10 clips · $4.99</a><button class="btn sm ghost" id="addTopup" type="button" hidden>Add top-up key</button><button class="btn sm ghost" id="manageSub" type="button">Manage subscription</button><button class="btn sm ghost" id="showKey" type="button">Show my key</button><button class="btn sm ghost" id="removeKey" type="button">Remove from this browser</button></div>
     </div>
@@ -355,6 +355,7 @@ footer a { color: inherit; }
   const fmt = s => { s = Math.max(0, Math.round(s)); const m = Math.floor(s / 60), r = s % 60; return m + ":" + String(r).padStart(2, "0"); };
   const fmtSize = b => b > 1073741824 ? (b / 1073741824).toFixed(2) + " GB" : (b / 1048576).toFixed(1) + " MB";
   const say = (el, text, kind) => { el.textContent = text; el.className = "msg" + (kind ? " " + kind : ""); };
+  function sayHtml(el, html, kind, fill) { el.innerHTML = html; el.className = "msg" + (kind ? " " + kind : ""); if (fill) fill(el); }
   const once = (el, ev, ms) => new Promise((res, rej) => {
     let t;
     const ok = () => { clear(); res(); }, bad = () => { clear(); rej(new Error(ev + " failed")); };
@@ -984,6 +985,12 @@ footer a { color: inherit; }
     if (state.rendering) return;
     let list = state.moments.filter(m => m.on);
     if (!list.length) return say($("msg2"), "Tick at least one moment to include.", "err");
+    if (!pro.active && !acct.user) {
+      return sayHtml($("msg2"), 'Free clips need a free Bagu account, so your ' + FREE_MONTHLY + ' clips a month are saved to you. <a href="/signup?next=/try&tab=1" target="_blank" rel="opener">Sign up</a> or <a href="/login?next=/try&tab=1" target="_blank" rel="opener">log in</a> in a new tab (your video stays loaded here), then press the button again.', "err");
+    }
+    if (!pro.active && !acct.user.verified) {
+      return sayHtml($("msg2"), 'Confirm your email first: click the link we sent to <b></b>. <button class="btn sm ghost" type="button" id="resendVerify">Send it again</button>', "err", u => { u.querySelector("b").textContent = acct.user.email; });
+    }
     const left = clipsLeft();
     if (left <= 0) {
       return say($("msg2"), pro.active
@@ -1051,6 +1058,19 @@ footer a { color: inherit; }
           }
         } catch (_) { /* offline: let it render; the server still counts the next one */ }
       }
+      if (!pro.active) {
+        let d = null;
+        try { d = await authCall({ action: "claim_free" }); } catch (_) {}
+        if (!d || !d.ok) {
+          if (d && d.user) acct.user = d.user;
+          applyPlan();
+          const why = !d ? "Couldn't reach Bagu to count this free clip. Check your connection." : (d.error || "Couldn't count this free clip.");
+          for (let j = i; j < list.length; j++) cards[j].querySelector(".rendering span").textContent = d && d.limit ? "Monthly limit reached." : "Not made.";
+          limitNote = " " + why;
+          break;
+        }
+        acct.user = d.user; applyPlan();
+      }
       $("renStatus").textContent = "Rendering " + (i + 1) + " of " + list.length;
       try {
         let out = null, outMime = mime;
@@ -1065,7 +1085,6 @@ footer a { color: inherit; }
         }
         showResult(cards[i], out, i, outMime);
         made++;
-        if (!pro.active) { addFreeUse(1); applyPlan(); }
       } catch (e) {
         cards[i].querySelector(".rendering span").textContent = "Couldn't render this clip.";
         console.error(e);
@@ -1347,6 +1366,16 @@ footer a { color: inherit; }
     try { await authCall({ action: "logout" }); } catch (_) {}
     acct.user = null; applyAcct(); applyPlan();
   });
+  async function refreshAcct() {
+    try { const d = await authCall({ action: "me" }); acct.user = (d && d.user) || null; applyAcct(); applyPlan(); if (acct.user && !$("msg2").classList.contains("ok")) say($("msg2"), ""); } catch (_) {}
+  }
+  window.addEventListener("focus", () => { if (!pro.active) refreshAcct(); });
+  document.addEventListener("click", async e => {
+    if (!e.target || e.target.id !== "resendVerify") return;
+    e.target.disabled = true;
+    try { const d = await authCall({ action: "verify_send" }); say($("msg2"), (d && (d.message || d.error)) || "Sent.", d && d.ok ? "ok" : "err"); if (d && d.user) { acct.user = d.user; applyPlan(); } }
+    catch (_) { say($("msg2"), "Couldn't reach Bagu. Try again.", "err"); }
+  });
   authCall({ action: "me" }).then(async d => {
     acct.user = (d && d.user) || null; applyAcct();
     if (!acct.user) return;
@@ -1371,15 +1400,9 @@ footer a { color: inherit; }
     if (!d) throw new Error("network");
     return d;
   }
-  // ---- monthly clip allowance: Free 3 (counted in this browser), Pro 20 / 80 (counted on the server per key) ----
-  const FREE_MONTHLY = 3, FREE_STORE = "reelmygame-free-usage";
-  const monthKey = () => new Date().toISOString().slice(0, 7);
-  function freeUsedLocal() { try { const u = JSON.parse(localStorage.getItem(FREE_STORE) || "null"); return u && u.period === monthKey() ? u.used : 0; } catch (_) { return 0; } }
-  function freeUsed() { return Math.max(freeUsedLocal(), (acct.user && acct.user.freeUsed) || 0); }
-  function addFreeUse(n) {
-    try { localStorage.setItem(FREE_STORE, JSON.stringify({ period: monthKey(), used: freeUsed() + n })); } catch (_) {}
-    if (acct.user) { acct.user.freeUsed = (acct.user.freeUsed || 0) + n; authCall({ action: "use_free", n }).then(d => { if (d && d.ok) acct.user = d.user; }).catch(() => {}); }
-  }
+  // ---- monthly clip allowance: Free 5 per signed-in account (counted on the server), Pro 20 / 40 / unlimited per key ----
+  const FREE_MONTHLY = 5;
+  function freeUsed() { return (acct.user && acct.user.freeUsed) || 0; }
   // Pro can keep going past the allowance: the server auto-adds top-up packs (up to maxBoosts a month)
   function clipsLeft() {
     if (!pro.active) return Math.max(0, FREE_MONTHLY - freeUsed());
@@ -1401,6 +1424,8 @@ footer a { color: inherit; }
       ? (pro.unlimited ? (pro.plan || "Pro") + " · unlimited clips · no watermark, 60-second clips and every caption style."
        : pro.quota ? (pro.plan || "Pro") + " · " + pro.remaining + " of " + pro.quota + " clips left this month" + (pro.boosts ? " (incl. " + pro.boosts + " top-up" + (pro.boosts === 1 ? "" : "s") + ")" : "") + " · need more? Add 10 clips for $4.99."
                    : "No watermark, 60-second clips and every caption style.")
+      : !acct.user ? FREE_MONTHLY + " free clips a month with a free account · small watermark."
+      : !acct.user.verified ? "Confirm your email to unlock your " + FREE_MONTHLY + " free clips. Check your inbox for our link."
       : FREE_MONTHLY + " free clips a month · " + clipsLeft() + " left this month · small watermark.";
     $("pbFree").hidden = pro.active; $("pbPro").hidden = !pro.active;
     if (pro.active) { $("keyForm").hidden = true; $("haveKey").setAttribute("aria-expanded", "false"); }
@@ -1410,7 +1435,7 @@ footer a { color: inherit; }
       if (!pro.active && o.selected) { const sel = o.parentElement; sel.value = sel.querySelector("option:not([data-pro])[selected]") ? sel.querySelector("option:not([data-pro])[selected]").value : sel.options[0].value; }
     });
     const badge = document.querySelector(".badges span:last-child");
-    if (badge) badge.textContent = pro.active ? "Pro: " + (pro.unlimited ? "unlimited clips" : pro.quota ? pro.quota + " clips a month" : "no watermark") : "Free: 3 clips a month";
+    if (badge) badge.textContent = pro.active ? "Pro: " + (pro.unlimited ? "unlimited clips" : pro.quota ? pro.quota + " clips a month" : "no watermark") : "Free: 5 clips a month";
   }
   $("haveKey").addEventListener("click", () => {
     const f = $("keyForm"); f.hidden = !f.hidden;

@@ -5,7 +5,10 @@
 // POST /api/auth { action: "me" }                      -> { ok, user | null }
 // POST /api/auth { action: "link_key", key }           -> { ok, user }    save a validated Pro key on the account
 // POST /api/auth { action: "unlink_key" }              -> { ok, user }
-// POST /api/auth { action: "use_free", n }             -> { ok, user }    count free clips on the account
+// POST /api/auth { action: "claim_free" }               -> { ok, user } | { ok:false, limit|needVerify }  reserve 1 free clip (server-enforced)
+// POST /api/auth { action: "verify_send" }              -> { ok }          (re)send the email-confirmation link
+// POST /api/auth { action: "verify_confirm", token }    -> { ok, user }    confirm the email from the link
+// Free clips need a signed-in account with a confirmed email (Google sign-in counts as confirmed).
 // Needs a D1 database bound as DB with migrations/0002_accounts.sql applied.
 
 import { sendMail, mailConfigured } from "./mailer.mjs";
@@ -13,6 +16,7 @@ import { sendMail, mailConfigured } from "./mailer.mjs";
 const COOKIE = "hc_session";
 const SESSION_DAYS = 30;
 const ITER = 100000;             // PBKDF2 iterations (Cloudflare Workers' maximum)
+export const FREE_MONTHLY = 5;   // free clips per account per month (also shown in try.html)
 const MAX_FAILS = 8, FAIL_WINDOW_MIN = 15;
 
 const enc = new TextEncoder();
@@ -53,6 +57,8 @@ const publicUser = (u) => u && ({
   email: u.email,
   proKey: u.pro_key || null,
   freeUsed: u.free_period === month() ? u.free_used : 0,
+  freeLimit: FREE_MONTHLY,
+  verified: !!(u.email_verified || u.google_sub),
   created: u.created_at,
 });
 
@@ -99,6 +105,34 @@ export async function verifyGoogleIdToken(token, clientId) {
   return { sub: String(p.sub), email: String(p.email).toLowerCase() };
 }
 
+// one inbox = one free account: drop +tags, and dots for Gmail
+export function canonEmail(e) {
+  let [local, domain] = String(e).toLowerCase().split("@");
+  if (!domain) return String(e).toLowerCase();
+  local = local.split("+")[0];
+  if (domain === "googlemail.com") domain = "gmail.com";
+  if (domain === "gmail.com") local = local.replace(/\./g, "");
+  return local + "@" + domain;
+}
+
+async function sendVerifyMail(db, env, req, u) {
+  if (!mailConfigured(env)) return false;
+  const hourAgo = new Date(Date.now() - 3600e3).toISOString().replace("T", " ").slice(0, 19);
+  const recent = await db.prepare("SELECT COUNT(*) AS n FROM email_verifications WHERE user_id = ?1 AND created_at > ?2").bind(u.user_id, hourAgo).first();
+  if (recent && recent.n >= 3) return true; // at most 3 emails an hour per account
+  const token = randHex(32);
+  await db.prepare("INSERT INTO email_verifications (token_hash, user_id, expires_at) VALUES (?1, ?2, ?3)")
+    .bind(await sha256(token), u.user_id, new Date(Date.now() + 24 * 3600e3).toISOString()).run();
+  const link = new URL("/login?verify=" + token, req.url).toString();
+  await sendMail(env, {
+    to: u.email,
+    subject: "Confirm your email for Bagu",
+    text: `Hi,\n\nConfirm your email to start making your ${FREE_MONTHLY} free clips a month on Bagu:\n${link}\n\nThe link works for 24 hours. If you didn't sign up, you can ignore this email.\n\nBagu`,
+    html: `<div style="font-family:Arial,sans-serif;max-width:480px;margin:auto;color:#1a1530"><h2 style="margin:0 0 12px">Confirm your email</h2><p>Confirm your email to start making your ${FREE_MONTHLY} free clips a month on Bagu.</p><p><a href="${link}" style="display:inline-block;background:#ffd23f;color:#1a1030;padding:12px 20px;border-radius:10px;text-decoration:none;font-weight:bold">Confirm my email</a></p><p style="color:#666;font-size:13px">The link works for 24 hours. If you didn't sign up, you can ignore this email.</p></div>`,
+  });
+  return true;
+}
+
 const validEmail = (e) => /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,}$/.test(e);
 
 export async function handleAuth(req, env) {
@@ -123,12 +157,12 @@ export async function handleAuth(req, env) {
       let u = await db.prepare("SELECT * FROM users WHERE google_sub = ?").bind(g.sub).first()
            || await db.prepare("SELECT * FROM users WHERE email = ?").bind(g.email).first();
       if (u && !u.google_sub) { // same verified email as an existing account: link Google to it
-        await db.prepare("UPDATE users SET google_sub = ?1 WHERE user_id = ?2").bind(g.sub, u.user_id).run();
+        await db.prepare("UPDATE users SET google_sub = ?1, email_verified = 1 WHERE user_id = ?2").bind(g.sub, u.user_id).run();
       }
       if (!u) {
         const userId = "usr_" + randHex(12);
-        await db.prepare("INSERT INTO users (user_id, email, pass_hash, pass_salt, google_sub) VALUES (?1, ?2, '', '', ?3)")
-          .bind(userId, g.email, g.sub).run();
+        await db.prepare("INSERT INTO users (user_id, email, pass_hash, pass_salt, google_sub, email_verified, email_canon) VALUES (?1, ?2, '', '', ?3, 1, ?4)")
+          .bind(userId, g.email, g.sub, canonEmail(g.email)).run();
         u = await db.prepare("SELECT * FROM users WHERE user_id = ?").bind(userId).first();
       }
       const token = await startSession(db, u.user_id);
@@ -145,13 +179,18 @@ export async function handleAuth(req, env) {
         if (password.length < 8) return json({ ok: false, error: "Use at least 8 characters for your password." }, 400);
         const exists = await db.prepare("SELECT 1 FROM users WHERE email = ?").bind(email).first();
         if (exists) return json({ ok: false, error: "There's already an account with that email. Log in instead." }, 409);
+        const canon = canonEmail(email);
+        const twin = await db.prepare("SELECT 1 FROM users WHERE email_canon = ?1 OR email = ?1").bind(canon).first();
+        if (twin) return json({ ok: false, error: "There's already an account for this inbox. Log in instead." }, 409);
         const salt = randHex(16);
         const userId = "usr_" + randHex(12);
-        await db.prepare("INSERT INTO users (user_id, email, pass_hash, pass_salt) VALUES (?1, ?2, ?3, ?4)")
-          .bind(userId, email, await hashPassword(password, salt), salt).run();
+        await db.prepare("INSERT INTO users (user_id, email, pass_hash, pass_salt, email_canon) VALUES (?1, ?2, ?3, ?4, ?5)")
+          .bind(userId, email, await hashPassword(password, salt), salt, canon).run();
         const token = await startSession(db, userId);
         const u = await db.prepare("SELECT * FROM users WHERE user_id = ?").bind(userId).first();
-        return json({ ok: true, user: publicUser(u) }, 200, sessionCookie(token, req));
+        let mailed = false;
+        try { mailed = await sendVerifyMail(db, env, req, u); } catch (e) { console.error("verify mail failed", e && e.message); }
+        return json({ ok: true, user: publicUser(u), verifySent: mailed }, 200, sessionCookie(token, req));
       }
 
       // login, with a simple per-email lockout after repeated failures
@@ -219,12 +258,26 @@ export async function handleAuth(req, env) {
       if (!r) return json({ ok: false, error: "This reset link has expired or was already used. Ask for a new one." }, 400);
       const salt = randHex(16);
       await db.batch([
-        db.prepare("UPDATE users SET pass_hash = ?1, pass_salt = ?2 WHERE user_id = ?3").bind(await hashPassword(password, salt), salt, r.user_id),
+        db.prepare("UPDATE users SET pass_hash = ?1, pass_salt = ?2, email_verified = 1 WHERE user_id = ?3").bind(await hashPassword(password, salt), salt, r.user_id),
         db.prepare("DELETE FROM password_resets WHERE user_id = ?").bind(r.user_id),   // all links for this account stop working
         db.prepare("DELETE FROM sessions WHERE user_id = ?").bind(r.user_id),          // log out everywhere else
       ]);
       const u = await db.prepare("SELECT * FROM users WHERE user_id = ?").bind(r.user_id).first();
       await db.prepare("DELETE FROM login_failures WHERE email = ?").bind(u.email).run();
+      const sess = await startSession(db, u.user_id);
+      return json({ ok: true, user: publicUser(u) }, 200, sessionCookie(sess, req));
+    }
+
+    if (action === "verify_confirm") {
+      const token = String(body.token || "");
+      if (!/^[a-f0-9]{64}$/.test(token)) return json({ ok: false, error: "This confirmation link isn't valid. Ask for a new one." }, 400);
+      const r = await db.prepare("SELECT * FROM email_verifications WHERE token_hash = ?1 AND expires_at > ?2").bind(await sha256(token), new Date().toISOString()).first();
+      if (!r) return json({ ok: false, error: "This confirmation link has expired or was already used. Log in and ask for a new one." }, 400);
+      await db.batch([
+        db.prepare("UPDATE users SET email_verified = 1 WHERE user_id = ?").bind(r.user_id),
+        db.prepare("DELETE FROM email_verifications WHERE user_id = ?").bind(r.user_id),
+      ]);
+      const u = await db.prepare("SELECT * FROM users WHERE user_id = ?").bind(r.user_id).first();
       const sess = await startSession(db, u.user_id);
       return json({ ok: true, user: publicUser(u) }, 200, sessionCookie(sess, req));
     }
@@ -249,12 +302,22 @@ export async function handleAuth(req, env) {
       await db.prepare("UPDATE users SET pro_key = NULL WHERE user_id = ?").bind(u.user_id).run();
       return json({ ok: true, user: publicUser({ ...u, pro_key: null }) });
     }
-    if (action === "use_free") {
-      const n = Math.max(1, Math.min(10, parseInt(body.n, 10) || 1));
+    if (action === "verify_send") {
+      if (u.email_verified || u.google_sub) return json({ ok: true, user: publicUser(u) });
+      if (!mailConfigured(env)) return json({ ok: false, error: "Confirmation emails aren't switched on yet. Email sehbag11@gmail.com for help." }, 503);
+      try { await sendVerifyMail(db, env, req, u); } catch (e) { console.error("verify mail failed", e && e.message); return json({ ok: false, error: "We couldn't send the email just now. Try again in a few minutes." }, 502); }
+      return json({ ok: true, message: "Sent. Check your inbox (and spam) for the confirmation link." });
+    }
+    if (action === "claim_free") {
+      if (!(u.email_verified || u.google_sub)) return json({ ok: false, needVerify: true, error: "Confirm your email first: click the link we sent you." }, 403);
       const m = month();
-      const used = (u.free_period === m ? u.free_used : 0) + n;
-      await db.prepare("UPDATE users SET free_period = ?1, free_used = ?2 WHERE user_id = ?3").bind(m, used, u.user_id).run();
-      return json({ ok: true, user: publicUser({ ...u, free_period: m, free_used: used }) });
+      const used = u.free_period === m ? u.free_used : 0;
+      if (used >= FREE_MONTHLY) return json({ ok: false, limit: true, user: publicUser(u), error: `You've used your ${FREE_MONTHLY} free clips this month.` }, 429);
+      // guarded update so two tabs can't both take the last clip
+      const res = await db.prepare("UPDATE users SET free_period = ?1, free_used = ?2 WHERE user_id = ?3 AND COALESCE(free_period, '') = ?4 AND COALESCE(free_used, 0) = ?5")
+        .bind(m, used + 1, u.user_id, u.free_period || "", u.free_used || 0).run();
+      if (!res.meta || !res.meta.changes) return json({ ok: false, error: "Try again." }, 409);
+      return json({ ok: true, user: publicUser({ ...u, free_period: m, free_used: used + 1 }) });
     }
     return json({ ok: false, error: "Unknown action." }, 400);
   } catch (e) {
