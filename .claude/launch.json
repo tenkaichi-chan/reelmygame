@@ -6,6 +6,12 @@
       "runtimeExecutable": "node",
       "runtimeArgs": ["tools/serve.cjs", "hypecut-site", "5180"],
       "port": 5180
+    },
+    {
+      "name": "site",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["tools/serve.cjs", "reelmygame-site", "5181"],
+      "port": 5181
     }
   ]
 }

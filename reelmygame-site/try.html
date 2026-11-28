@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  ReelMyGame free demo: real in-browser clip maker.
+  Bagu free demo: real in-browser clip maker.
   Everything runs on the visitor's device:
    1. Analyse: audio loudness spikes (Web Audio) + on-screen motion (frame differencing)
    2. Pick the top non-overlapping moments
@@ -11,26 +11,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Try ReelMyGame free: make Shorts from your gameplay</title>
-<meta property="og:site_name" content="ReelMyGame">
+<title>Try Bagu free: make Shorts from your gameplay</title>
+<meta property="og:site_name" content="Bagu">
 <meta name="description" content="Drop in a gameplay recording and get vertical, captioned clips for YouTube Shorts and TikTok. Free, in your browser, nothing uploaded.">
 <meta name="theme-color" content="#0b0918">
-<meta property="og:title" content="Try ReelMyGame free: turn gameplay into Shorts">
+<meta property="og:title" content="Try Bagu free: turn gameplay into Shorts">
 <meta property="og:description" content="Drop in a gameplay recording, get vertical captioned clips. Free, runs in your browser, nothing uploaded.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://reelmygame.pages.dev/try">
-<meta property="og:image" content="https://reelmygame.pages.dev/og.png">
+<meta property="og:url" content="https://bagu.in/try">
+<meta property="og:image" content="https://bagu.in/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="https://reelmygame.pages.dev/try">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"ReelMyGame","url":"https://reelmygame.pages.dev/try","applicationCategory":"MultimediaApplication","operatingSystem":"Any (runs in the browser; works best in Chrome or Edge on a computer)","browserRequirements":"Requires a modern browser with video support","description":"Drop in a gameplay recording and get vertical, captioned clips for YouTube Shorts and TikTok. Free, in your browser, nothing uploaded.","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","description":"3 clips a month free, small watermark, no signup"},"publisher":{"@type":"Organization","@id":"https://reelmygame.pages.dev/#org","name":"ReelMyGame"}}</script>
+<link rel="canonical" href="https://bagu.in/try">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Bagu","url":"https://bagu.in/try","applicationCategory":"MultimediaApplication","operatingSystem":"Any (runs in the browser; works best in Chrome or Edge on a computer)","browserRequirements":"Requires a modern browser with video support","description":"Drop in a gameplay recording and get vertical, captioned clips for YouTube Shorts and TikTok. Free, in your browser, nothing uploaded.","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","description":"3 clips a month free, small watermark, no signup"},"publisher":{"@type":"Organization","@id":"https://bagu.in/#org","name":"Bagu"}}</script>
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<meta name="application-name" content="ReelMyGame">
-<meta name="apple-mobile-web-app-title" content="ReelMyGame">
+<meta name="application-name" content="Bagu">
+<meta name="apple-mobile-web-app-title" content="Bagu">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
@@ -79,6 +79,16 @@ nav.top .wrap { display: flex; align-items: center; justify-content: space-betwe
 @media (max-width: 420px) { nav.top .logo small { display: none; } .nav-acct .btn { padding: 8px 11px; } }
 #acctEmail { font-size: .8rem; color: var(--muted); max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 @media (max-width: 520px) { #acctEmail { display: none !important; } }
+/* phones: the upload box comes right after the title, the plan bar sits under it */
+@media (max-width: 760px) {
+  main.wrap { display: flex; flex-direction: column; }
+  main.wrap > header.intro { order: -2; padding-block: 28px 18px; }
+  main.wrap > #step1 { order: -1; }
+  header.intro p { font-size: 1rem; }
+  .badges { gap: 6px; }
+  .badges span { font-size: .68rem; padding: 5px 10px; }
+  #proBar .pb-status { font-size: .84rem; }
+}
 .btn[disabled] { opacity: .5; cursor: not-allowed; transform: none; }
 
 /* shared aurora background (WebGL, React Bits Aurora port in /fx.js) */
@@ -216,7 +226,7 @@ footer a { color: inherit; }
 
 <nav class="top">
   <div class="wrap">
-    <a class="logo" href="/"><span class="logo-mark" aria-hidden="true"></span>ReelMyGame<small>FREE DEMO</small></a>
+    <a class="logo" href="/"><span class="logo-mark" aria-hidden="true"></span>Bagu<small>FREE DEMO</small></a>
     <div class="nav-acct" id="account"><span id="acctEmail" hidden></span><a class="btn sm ghost" id="acctLogin" href="/login?next=/try">Log in</a><a class="btn sm" id="acctSignup" href="/signup?next=/try">Sign up</a><button class="btn sm ghost" id="acctLogout" type="button" hidden>Log out</button></div>
   </div>
 </nav>
@@ -224,7 +234,7 @@ footer a { color: inherit; }
 <main class="wrap">
   <header class="intro">
     <h1>Turn your gameplay into <span class="grad">Shorts</span></h1>
-    <p>Drop in a recording of your game. ReelMyGame finds the loudest, most action-packed moments and cuts them into vertical clips with a hook caption, ready for YouTube Shorts and TikTok.</p>
+    <p>Drop in a recording of your game. Bagu finds the loudest, most action-packed moments and cuts them into vertical clips with a hook caption, ready for YouTube Shorts and TikTok.</p>
     <div class="badges"><span>Runs in your browser</span><span>Your video is never uploaded</span><span>Free: 3 clips a month</span></div>
   </header>
 
@@ -322,7 +332,7 @@ footer a { color: inherit; }
 </main>
 
 <footer>
-  <div class="wrap"><span>© 2026 ReelMyGame · Support: <a href="mailto:sehbag11@gmail.com">sehbag11@gmail.com</a></span><span style="display:flex;gap:18px;flex-wrap:wrap"><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/refunds">Refunds</a><a href="/">← Back to ReelMyGame home</a></span></div>
+  <div class="wrap"><span>© 2026 Bagu · <b style="color:var(--cta)">B</b>est <b style="color:var(--cta)">A</b>ction <b style="color:var(--cta)">G</b>ameplay, <b style="color:var(--cta)">U</b>ploaded · Support: <a href="mailto:sehbag11@gmail.com">sehbag11@gmail.com</a></span><span style="display:flex;gap:18px;flex-wrap:wrap"><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/refunds">Refunds</a><a href="/">← Back to Bagu home</a></span></div>
 </footer>
 
 <script>
@@ -826,7 +836,7 @@ footer a { color: inherit; }
     if (!(rt && rt.pro)) {
       ctx.font = "600 " + Math.round(W * 0.026) + "px 'JetBrains Mono', monospace";
       ctx.textAlign = "right"; ctx.textBaseline = "alphabetic"; ctx.fillStyle = "rgba(255,255,255,.75)";
-      ctx.fillText("made with reelmygame", W - W * 0.04, H - 30);
+      ctx.fillText("made with bagu", W - W * 0.04, H - 30);
     }
     ctx.restore();
   }
@@ -1315,7 +1325,7 @@ footer a { color: inherit; }
     vid.src = url; vid.controls = true; vid.playsInline = true; vid.loop = true; vid.preload = "metadata";
     frame.appendChild(vid);
     const a = document.createElement("a");
-    a.className = "btn sm dl"; a.href = url; a.download = "reelmygame-clip-" + (i + 1) + "." + ext;
+    a.className = "btn sm dl"; a.href = url; a.download = "bagu-clip-" + (i + 1) + "." + ext;
     a.textContent = "↓ Download " + ext.toUpperCase() + " (" + fmtSize(blob.size) + ")";
     card.appendChild(a);
   }
@@ -1452,7 +1462,7 @@ footer a { color: inherit; }
       if (!d.ok) { keyMsg(d.error || "That top-up key didn't work.", "err"); return; }
       setUsage(d); applyPlan();
       keyMsg("Added " + d.added + " clips. You have " + d.remaining + " left this month.", "ok");
-    } catch (_) { keyMsg("Couldn't reach ReelMyGame. Try again in a minute.", "err"); }
+    } catch (_) { keyMsg("Couldn't reach Bagu. Try again in a minute.", "err"); }
   });
   $("removeKey").addEventListener("click", () => {
     if (acct.user && acct.user.proKey) authCall({ action: "unlink_key" }).then(d => { if (d && d.ok) acct.user = d.user; }).catch(() => {});

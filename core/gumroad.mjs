@@ -1,4 +1,4 @@
-// ReelMyGame Pro sold through Gumroad (membership with a license key per sale).
+// Bagu Pro sold through Gumroad (membership with a license key per sale).
 // The tool calls these actions on /api/license:
 // POST /api/license { action: "validate", key }            -> { ok, plan, quota, used, remaining, boosts, resets, ... }
 // POST /api/license { action: "use", key, n }              -> same, after counting n clips (limit -> { ok:false, limit:true, topupUrl })

@@ -1,6 +1,6 @@
 {
-  "name": "ReelMyGame",
-  "short_name": "ReelMyGame",
+  "name": "Bagu",
+  "short_name": "Bagu",
   "description": "Turn gameplay recordings into captioned vertical clips for YouTube Shorts and TikTok.",
   "start_url": "/",
   "display": "standalone",

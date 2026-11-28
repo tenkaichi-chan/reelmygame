@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://reelmygame.pages.dev/sitemap.xml
+Sitemap: https://bagu.in/sitemap.xml
