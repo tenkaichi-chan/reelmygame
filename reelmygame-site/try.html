@@ -19,15 +19,15 @@
 <meta property="og:description" content="Drop in a gameplay recording, get vertical captioned clips. Free, runs in your browser, nothing uploaded.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://bagu.in/try">
-<meta property="og:image" content="https://bagu.in/og.png">
+<meta property="og:image" content="https://bagu.in/og.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://bagu.in/try">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Bagu","url":"https://bagu.in/try","applicationCategory":"MultimediaApplication","operatingSystem":"Any (runs in the browser; works best in Chrome or Edge on a computer)","browserRequirements":"Requires a modern browser with video support","description":"Drop in a gameplay recording and get vertical, captioned clips for YouTube Shorts and TikTok. Free, in your browser, nothing uploaded.","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","description":"5 clips a month free, small watermark, free account"},"publisher":{"@type":"Organization","@id":"https://bagu.in/#org","name":"Bagu"}}</script>
-<link rel="icon" href="/favicon.ico" sizes="48x48">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
 <link rel="manifest" href="/site.webmanifest">
 <meta name="application-name" content="Bagu">
 <meta name="apple-mobile-web-app-title" content="Bagu">
@@ -65,7 +65,7 @@ nav.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; bac
 body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 21; background: var(--bg); }
 nav.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 12px; }
 .logo { font-family: var(--f-display); font-weight: 700; font-size: 1.3rem; text-transform: uppercase; display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; }
-.logo-mark { width: 24px; height: 24px; background: linear-gradient(135deg, var(--cta), var(--hot) 55%, var(--hot-2)); clip-path: polygon(0 0, 70% 0, 100% 50%, 70% 100%, 0 100%, 30% 50%); }
+.logo-mark { width: 26px; height: 26px; background: url(/logo-mark.svg?v=2) center / contain no-repeat; }
 .logo small { font-family: var(--f-mono); font-size: .62rem; letter-spacing: .12em; color: var(--hot); align-self: flex-start; margin-left: -4px; }
 
 .btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 10px; font-family: var(--f-display); font-weight: 700; font-size: 1rem; text-transform: uppercase; letter-spacing: .05em; padding: 14px 24px; border: 0; border-radius: 14px; background: var(--cta); color: var(--cta-ink); text-decoration: none; cursor: pointer; box-shadow: 0 10px 30px -12px color-mix(in srgb, var(--cta) 70%, transparent); transition: transform .3s var(--ease), box-shadow .3s, opacity .2s; }
