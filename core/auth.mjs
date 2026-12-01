@@ -12,6 +12,7 @@
 // Needs a D1 database bound as DB with migrations/0002_accounts.sql applied.
 
 import { sendMail, mailConfigured } from "./mailer.mjs";
+import { logEvent, onSignup } from "./notify.mjs";
 
 const COOKIE = "hc_session";
 const SESSION_DAYS = 30;
@@ -135,7 +136,7 @@ async function sendVerifyMail(db, env, req, u) {
 
 const validEmail = (e) => /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,}$/.test(e);
 
-export async function handleAuth(req, env) {
+export async function handleAuth(req, env, waitUntil = (p) => p) {
   if (req.method !== "POST") return json({ ok: false, error: "Use POST." }, 405);
   const db = env.DB;
   if (!db) return json({ ok: false, error: "Accounts aren't set up yet." }, 503);
@@ -144,6 +145,7 @@ export async function handleAuth(req, env) {
   if (origin && origin !== new URL(req.url).origin) return json({ ok: false, error: "Bad origin." }, 403);
   let body;
   try { body = await req.json(); } catch { return json({ ok: false, error: "Bad request." }, 400); }
+  if (!body || typeof body !== "object" || Array.isArray(body)) return json({ ok: false, error: "Bad request." }, 400);
   const action = String(body.action || "");
 
   try {
@@ -152,18 +154,20 @@ export async function handleAuth(req, env) {
 
     if (action === "google") {
       if (!env.GOOGLE_CLIENT_ID) return json({ ok: false, error: "Google sign-in isn't switched on yet." }, 503);
-      const g = await verifyGoogleIdToken(body.credential, env.GOOGLE_CLIENT_ID);
+      const g = await verifyGoogleIdToken(body.credential, env.GOOGLE_CLIENT_ID).catch(() => null); // malformed token -> null
       if (!g) return json({ ok: false, error: "Google sign-in didn't work. Try again." }, 401);
       let u = await db.prepare("SELECT * FROM users WHERE google_sub = ?").bind(g.sub).first()
            || await db.prepare("SELECT * FROM users WHERE email = ?").bind(g.email).first();
       if (u && !u.google_sub) { // same verified email as an existing account: link Google to it
         await db.prepare("UPDATE users SET google_sub = ?1, email_verified = 1 WHERE user_id = ?2").bind(g.sub, u.user_id).run();
+        u = { ...u, google_sub: g.sub, email_verified: 1 }; // so the reply shows the account as confirmed
       }
       if (!u) {
         const userId = "usr_" + randHex(12);
         await db.prepare("INSERT INTO users (user_id, email, pass_hash, pass_salt, google_sub, email_verified, email_canon) VALUES (?1, ?2, '', '', ?3, 1, ?4)")
           .bind(userId, g.email, g.sub, canonEmail(g.email)).run();
         u = await db.prepare("SELECT * FROM users WHERE user_id = ?").bind(userId).first();
+        waitUntil(onSignup(env, req, g.email, "Google sign-in")); // owner email must not slow sign-up
       }
       const token = await startSession(db, u.user_id);
       return json({ ok: true, user: publicUser(u) }, 200, sessionCookie(token, req));
@@ -190,6 +194,7 @@ export async function handleAuth(req, env) {
         const u = await db.prepare("SELECT * FROM users WHERE user_id = ?").bind(userId).first();
         let mailed = false;
         try { mailed = await sendVerifyMail(db, env, req, u); } catch (e) { console.error("verify mail failed", e && e.message); }
+        waitUntil(onSignup(env, req, email, "email + password"));
         return json({ ok: true, user: publicUser(u), verifySent: mailed }, 200, sessionCookie(token, req));
       }
 
@@ -317,6 +322,7 @@ export async function handleAuth(req, env) {
       const res = await db.prepare("UPDATE users SET free_period = ?1, free_used = ?2 WHERE user_id = ?3 AND COALESCE(free_period, '') = ?4 AND COALESCE(free_used, 0) = ?5")
         .bind(m, used + 1, u.user_id, u.free_period || "", u.free_used || 0).run();
       if (!res.meta || !res.meta.changes) return json({ ok: false, error: "Try again." }, 409);
+      await logEvent(env, { kind: "clip_free", detail: u.email }, req);
       return json({ ok: true, user: publicUser({ ...u, free_period: m, free_used: used + 1 }) });
     }
     return json({ ok: false, error: "Unknown action." }, 400);

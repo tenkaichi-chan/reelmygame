@@ -6,6 +6,7 @@
 // POST /api/license { action: "portal", key }              -> { ok, url } where the buyer manages/cancels the membership
 // Env: GUMROAD_PRO_PRODUCT_ID, GUMROAD_TOPUP_PRODUCT_ID (product ids from Gumroad), GUMROAD_PRO_URL, GUMROAD_TOPUP_URL.
 // Gumroad can't charge a saved card on its own, so top-ups are a one-click purchase plus pasting the top-up key.
+import { logEvent } from "./notify.mjs";
 
 // Clips per calendar month by billing period: $19.99/month -> 20, $39.99/3 months -> 40, $99.99/year -> unlimited.
 // Usage is still counted for every plan (useful for spotting shared keys).
@@ -61,6 +62,7 @@ export async function handleGumroadLicense(req, env, legacy) {
   if (!db) return json({ ok: false, error: "Couldn't check Pro right now. Try again in a minute." }, 503);
   let body;
   try { body = await req.json(); } catch { return json({ ok: false, error: "Bad request." }, 400); }
+  if (!body || typeof body !== "object" || Array.isArray(body)) return json({ ok: false, error: "Bad request." }, 400);
   const key = cleanKey(body.key);
   if (!isGumroadKey(key)) return json({ ok: false, error: "That doesn't look like a Pro key. Copy it from your Gumroad receipt email." }, 400);
 
@@ -89,7 +91,7 @@ export async function handleGumroadLicense(req, env, legacy) {
       const r = await db.prepare(
         "UPDATE gumroad_usage SET used = used + ?3 WHERE license_key = ?1 AND period = ?2 AND (?4 OR used + ?3 <= ?5 + boosts * ?6) RETURNING used, boosts"
       ).bind(key, per, n, unlimited ? 1 : 0, unlimited ? 0 : QUOTA[plan], BOOST_CLIPS).first();
-      if (r) { used = r.used; boosts = r.boosts; return json({ ok: true, ...info() }); }
+      if (r) { used = r.used; boosts = r.boosts; await logEvent(env, { kind: "clip_pro", detail: `${plan}, ${n} clip(s)` }, req); return json({ ok: true, ...info() }); }
       ({ used, boosts } = await usageRow(db, legacy, key, per));
       const i = info();
       return json({ ok: false, limit: true, ...i,
@@ -125,6 +127,7 @@ export async function handleGumroadLicense(req, env, legacy) {
       }
       used = r.used; boosts = r.boosts;
       await verify(env.GUMROAD_TOPUP_PRODUCT_ID, tkey, true).catch(() => {}); // record the use on Gumroad too
+      await logEvent(env, { kind: "topup", detail: `+${BOOST_CLIPS} clips redeemed` }, req);
       return json({ ok: true, added: BOOST_CLIPS, ...info() });
     }
 

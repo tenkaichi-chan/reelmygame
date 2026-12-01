@@ -1,0 +1,17 @@
+# Owner alerts for bagu.in: uptime check every 5 minutes + daily summary email at 08:00 IST.
+# Deploy: cd workers/alerts && npx wrangler deploy
+# Secrets (same Gmail sender as the Pages site): GMAIL_CLIENT_ID, GMAIL_CLIENT_SECRET, GMAIL_REFRESH_TOKEN, GMAIL_SENDER
+name = "bagu-alerts"
+main = "index.mjs"
+compatibility_date = "2026-11-01"
+workers_dev = false
+
+[triggers]
+crons = ["*/5 * * * *", "30 2 * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "hypecut-db"
+database_id = "c40c268c-0483-409e-b6d7-77009c210b4a"
+
+# ALERT_EMAIL is a secret: npx wrangler secret put ALERT_EMAIL (repo is public)
