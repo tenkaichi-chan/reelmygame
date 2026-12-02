@@ -203,6 +203,7 @@ select:focus, input[type="text"]:focus { outline: none; box-shadow: inset 0 0 0 
 .result b { font-family: var(--f-display); text-transform: uppercase; font-size: .95rem; line-height: 1.2; }
 .result small { color: var(--muted); font-family: var(--f-mono); font-size: .72rem; }
 .result .dl { width: 100%; }
+.pro-nudge { font-weight: 700; color: var(--cta); white-space: nowrap; }
 
 .note { color: var(--muted); font-size: .88rem; }
 .note b { color: var(--fg); }
@@ -1096,6 +1097,7 @@ footer a { color: inherit; }
     const speechNote = wantSpeech && !spoke ? " No subtitles were added: no speech was found and the boxes were empty." : "";
     const topUpNote = topUps ? " " + topUps + " automatic top-up" + (topUps === 1 ? "" : "s") + " of " + (pro.boostClips || 10) + " clips added (" + (pro.boostPrice || "$4.99") + " each)." : "";
     say($("msg3"), made ? "Done. Download your clips and post them to YouTube Shorts or TikTok." + speechNote + topUpNote + limitNote : (limitNote.trim() || "Rendering failed. Try Chrome on a computer, or an MP4 (H.264) recording."), made ? "ok" : "err");
+    if (made && !pro.active) { const a = document.createElement("a"); a.href = "/#pricing"; a.className = "pro-nudge"; a.textContent = " Want more clips every month? Get Pro →"; $("msg3").append(a); }
     state.rendering = false; $("renderBtn").disabled = false; $("analyzeBtn").disabled = false;
   }
 
