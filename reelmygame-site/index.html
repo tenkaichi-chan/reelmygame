@@ -191,6 +191,29 @@ nav.top .btn { padding: 10px 18px; font-size: .82rem; border-radius: 11px; margi
 @keyframes hc-fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
 .hero .lede { font-size: clamp(1.08rem, 2vw, 1.28rem); color: var(--muted); max-width: 36ch; margin-top: 24px; }
 .hero .site-url { font-family: var(--f-mono); font-size: clamp(1.6rem, 4vw, 2.4rem); font-weight: 700; letter-spacing: .02em; margin-top: 14px; }
+
+/* hero announcement pill as a link */
+a.pill { text-decoration: none; transition: box-shadow .2s; }
+a.pill:hover { box-shadow: inset 0 0 0 1px var(--hot); }
+/* hero drop box: start from the home page */
+.hero-drop { display: flex; align-items: center; gap: 14px; margin-top: 30px; max-width: 520px; padding: 16px 18px; border-radius: 18px; border: 2px dashed color-mix(in srgb, var(--fg) 25%, transparent); background: color-mix(in srgb, var(--panel) 70%, transparent); cursor: pointer; transition: border-color .2s, background .2s; }
+.hero-drop:hover, .hero-drop.over { border-color: var(--cta); background: color-mix(in srgb, var(--cta) 8%, var(--panel)); }
+.hero-drop .ic { flex: none; width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--cta); color: var(--cta-ink); font-size: 1.3rem; font-weight: 700; }
+.hero-drop b { display: block; font-family: var(--f-display); text-transform: uppercase; letter-spacing: .02em; }
+.hero-drop small { color: var(--muted); font-size: .85rem; }
+.hero-drop:focus-visible { outline: 2px solid var(--cta); outline-offset: 3px; }
+/* live app-screen loop in the hero */
+.ui-loop { position: absolute; z-index: 4; right: -4%; top: -4%; width: 250px; border-radius: 14px; overflow: hidden; box-shadow: inset 0 0 0 1px var(--line), 0 20px 40px -14px rgba(0,0,0,.7); background: #0b0918; animation: hc-float 8s ease-in-out -2s infinite; --r: 0deg; }
+.ui-loop video { display: block; width: 100%; }
+.ui-loop span { position: absolute; left: 10px; top: 8px; font-family: var(--f-mono); font-size: .66rem; color: var(--cta); }
+/* who it's for */
+.for-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 40px; }
+.for-card { border-radius: 22px; overflow: hidden; background: var(--panel); box-shadow: inset 0 0 0 1px var(--line); }
+.for-card img { display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover; object-position: center 35%; }
+.for-card div { padding: 18px 20px 22px; }
+.for-card h3 { font-family: var(--f-display); text-transform: uppercase; font-size: 1.2rem; }
+.for-card p { color: var(--muted); margin-top: 8px; font-size: .95rem; }
+@media (max-width: 860px) { .for-grid { grid-template-columns: 1fr; } .ui-loop { display: none; } }
 .hero .lede b { color: var(--fg); font-weight: 600; }
 .hero .ctas { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; align-items: center; }
 .trust { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 30px; font-family: var(--f-mono); font-size: .76rem; color: var(--muted); letter-spacing: .04em; }
@@ -596,7 +619,7 @@ footer.big-foot .wrap { display: block; }
   <div class="hero-aurora" id="heroAurora" aria-hidden="true"></div>
   <div class="wrap">
     <div>
-      <span class="pill fade-up" style="--d:.05s"><b>FREE</b><span class="shiny">For game creators &amp; small studios</span></span>
+      <a class="pill fade-up" style="--d:.05s" href="/try"><b>NEW</b><span class="shiny">Speech subtitles (beta) · 5 free clips a month</span> <span aria-hidden="true">→</span></a>
       <h1>
         <span class="ln"><span style="--d:.15s">Your gameplay,</span></span>
         <span class="ln"><span class="grad" style="--d:.3s">posted.</span></span>
@@ -609,12 +632,18 @@ footer.big-foot .wrap { display: block; }
         <a class="btn magnetic" href="/try">Try it free <span class="arr">→</span></a>
         <a class="btn ghost magnetic" href="#examples">See real clips</a>
       </div>
+      <label class="hero-drop fade-up" style="--d:.95s" id="heroDrop" tabindex="0">
+        <span class="ic" aria-hidden="true">↑</span>
+        <span><b>Drop your recording here</b><small>MP4, MOV or WebM. It stays on your computer.</small></span>
+        <input type="file" id="heroFile" accept="video/*" hidden>
+      </label>
       <div class="trust fade-up" style="--d:1s"><span>No editing skills needed</span><span>9:16 with captions</span><span>5 free clips every month</span></div>
     </div>
     <div class="phone-stage" aria-hidden="true">
       <div class="phone-tilt" id="tilt">
         <div class="hero-entrance" style="--d:.5s;position:absolute;inset:0"><div class="phone p1"><div class="screen" id="heroPhone1"></div><span class="notch"></span></div></div>
         <div class="hero-entrance" style="--d:.7s;position:absolute;inset:0"><div class="phone p2"><div class="screen" id="heroPhone2"></div><span class="notch"></span></div></div>
+        <div class="ui-loop hero-entrance" style="--d:.9s"><video src="/examples/hero-loop.mp4" poster="/examples/hero-loop.jpg" autoplay muted loop playsinline></video><span>bagu · scanning</span></div>
         <div class="ui-chip c1 hero-entrance" style="--d:1.1s"><span class="dot"></span>Finding the best moments</div>
         <div class="ui-chip c2 hero-entrance" style="--d:1.3s">Clip ready · <b>HYPE 96</b></div>
       </div>
@@ -636,6 +665,18 @@ footer.big-foot .wrap { display: block; }
   </div>
 </div>
 
+<section id="for">
+  <div class="wrap">
+    <p class="eyebrow reveal">Who it's for</p>
+    <h2 class="reveal">Long sessions in. <span class="grad">Short clips out.</span></h2>
+    <div class="for-grid">
+      <article class="for-card reveal"><img src="/examples/clip-1.jpg" alt="" loading="lazy"><div><h3>Streamers</h3><p>Turn a three-hour VOD into Shorts for the days you don't stream. No scrubbing through the whole thing.</p></div></article>
+      <article class="for-card reveal" style="--d:.08s"><img src="/examples/clip-2.jpg" alt="" loading="lazy"><div><h3>Game creators</h3><p>Playtests and dev builds become clips that show people your game is fun, while you keep building it.</p></div></article>
+      <article class="for-card reveal" style="--d:.16s"><img src="/examples/clip-3.jpg" alt="" loading="lazy"><div><h3>Friends who play together</h3><p>Record the session, drop it in, and share the wildest moments with the group.</p></div></article>
+    </div>
+  </div>
+</section>
+
 <section id="examples">
   <div class="wrap">
     <div class="sec-head reveal">
@@ -644,8 +685,8 @@ footer.big-foot .wrap { display: block; }
       <p>We trimmed a GUY CLASH session (our own game) to 4 minutes of battles and put it through the free version of Bagu. Here's what it did and the three clips it made, unedited, free watermark included. They're shrunk a little so this page loads fast.</p>
     </div>
     <div class="ex-demo reveal-scale">
-      <video class="ex-v" muted loop playsinline preload="none" poster="/examples/demo.jpg" aria-label="Screen recording of Bagu: a gameplay file is dropped in, the best moments are found, and three vertical clips are made">
-        <source src="/examples/demo.mp4" type="video/mp4">
+      <video class="ex-v" muted loop playsinline preload="none" poster="/examples/demo.jpg?v=2" aria-label="Screen recording of Bagu: a gameplay file is dropped in, the best moments are found, and three vertical clips are made">
+        <source src="/examples/demo.mp4?v=2" type="video/mp4">
       </video>
     </div>
     <p class="ex-src">Free plan · Smart crop · Bold captions · runs in the browser, nothing uploaded</p>
@@ -1169,6 +1210,27 @@ fetch("/api/auth",{method:"POST",headers:{"Content-Type":"application/json"},bod
       if (on) { v.muted = false; v.play().catch(function () {}); b.textContent = "🔊"; b.setAttribute("aria-label", "Turn sound off"); }
     });
   });
+})();
+</script>
+<script>
+// Hero drop box: hand the file to /try through IndexedDB (a page change can't carry a File).
+(() => {
+  const box = document.getElementById("heroDrop"), inp = document.getElementById("heroFile");
+  if (!box || !window.indexedDB) return;
+  const MAX = 2 * 1024 ** 3; // shortcut: IndexedDB copies the file; above 2 GB we just open /try instead
+  const go = (f) => {
+    if (!f || f.size > MAX) { location.href = "/try"; return; }
+    const r = indexedDB.open("bagu-handoff", 1);
+    r.onupgradeneeded = () => r.result.createObjectStore("f");
+    r.onerror = () => { location.href = "/try"; };
+    r.onsuccess = () => { const tx = r.result.transaction("f", "readwrite"); tx.objectStore("f").put(f, "file");
+      tx.oncomplete = () => { location.href = "/try?from=home"; }; tx.onerror = r.onerror; };
+  };
+  box.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); inp.click(); } });
+  inp.addEventListener("change", () => go(inp.files[0]));
+  ["dragenter", "dragover"].forEach(ev => box.addEventListener(ev, e => { e.preventDefault(); box.classList.add("over"); }));
+  ["dragleave", "drop"].forEach(ev => box.addEventListener(ev, e => { e.preventDefault(); box.classList.remove("over"); }));
+  box.addEventListener("drop", e => go(e.dataTransfer.files[0]));
 })();
 </script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "bee69d7075a047c7b3cee9149efa8fa6"}'></script>

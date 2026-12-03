@@ -181,6 +181,7 @@ select:focus, input[type="text"]:focus { outline: none; box-shadow: inset 0 0 0 
 .moment .top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-family: var(--f-mono); font-size: .74rem; color: var(--muted); }
 .moment .score { background: var(--cta); color: var(--cta-ink); padding: 2px 7px; border-radius: 7px; }
 .moment input[type="text"] { margin-top: 8px; padding: 8px 10px; font-size: .88rem; }
+.caps-off .cap-in { opacity: .35; pointer-events: none; }
 .moment .subs-wrap { display: grid; gap: 4px; margin-top: 8px; }
 .moment textarea { font: inherit; font-size: .84rem; line-height: 1.4; background: var(--bg-2); color: var(--fg); border: 0; border-radius: 10px; box-shadow: inset 0 0 0 1px var(--line); padding: 8px 10px; width: 100%; resize: vertical; min-height: 64px; transition: box-shadow .25s; }
 .moment textarea:focus { outline: none; box-shadow: inset 0 0 0 2px var(--cta); }
@@ -274,7 +275,7 @@ footer a { color: inherit; }
     <div class="settings">
       <label for="optLen">Clip length<select id="optLen"><option value="15">15 seconds</option><option value="20" selected>20 seconds</option><option value="30">30 seconds</option><option value="45">45 seconds</option><option value="60" data-pro>60 seconds · Pro</option></select></label>
       <label for="optCount">How many clips<select id="optCount"><option value="1">1 clip</option><option value="2">2 clips</option><option value="3" selected>3 clips</option><option value="5" data-pro>5 clips · Pro</option><option value="8" data-pro>8 clips · Pro</option></select></label>
-      <label for="optStyle">Caption style<select id="optStyle"><option value="bold" selected>Bold</option><option value="neon" data-pro>Neon · Pro</option><option value="clean" data-pro>Clean · Pro</option></select></label>
+      <label for="optStyle">Caption style<select id="optStyle"><option value="bold" selected>Bold</option><option value="neon" data-pro>Neon · Pro</option><option value="clean" data-pro>Clean · Pro</option><option value="none">No captions</option></select></label>
       <label for="optLayout">Layout<select id="optLayout"><option value="fit" selected>Full frame + blurred fill</option><option value="smart">Smart crop (follows the action)</option></select></label>
       <label for="optGame">Game name (optional)<input type="text" id="optGame" maxlength="40" placeholder="e.g. Neon Arena"></label>
     </div>
@@ -395,7 +396,19 @@ footer a { color: inherit; }
   ["dragleave", "drop"].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove("over"); }));
   drop.addEventListener("drop", e => { const f = e.dataTransfer.files[0]; if (f) setFile(f); });
   $("changeBtn").addEventListener("click", () => fileIn.click());
+  $("optStyle").addEventListener("change", () => document.body.classList.toggle("caps-off", $("optStyle").value === "none"));
   $("newBtn").addEventListener("click", () => { resetAll(); fileIn.value = ""; fileIn.click(); });
+
+  // A file dropped on the home page waits in IndexedDB; pick it up once, then delete it.
+  if (/[?&]from=home/.test(location.search) && window.indexedDB) {
+    const r = indexedDB.open("bagu-handoff", 1);
+    r.onupgradeneeded = () => r.result.createObjectStore("f");
+    r.onsuccess = () => { const st = r.result.transaction("f", "readwrite").objectStore("f"), g = st.get("file");
+      g.onsuccess = () => { st.delete("file"); if (g.result) setFile(g.result); }; };
+    history.replaceState(null, "", "/try");
+  }
+
+  const pickStyle = () => { const v = $("optStyle").value; return pro.active || v === "none" ? v : "bold"; };
 
   async function setFile(f) {
     if (state.rendering) return;
@@ -608,7 +621,7 @@ footer a { color: inherit; }
       el.innerHTML =
         '<canvas width="192" height="108"></canvas>' +
         '<div style="min-width:0"><div class="top"><span class="score">HYPE ' + m.hype + '</span><span>#' + (i + 1) + ' · ' + fmt(m.start) + '–' + fmt(m.start + m.len) + '</span></div>' +
-        '<input type="text" maxlength="60" aria-label="Caption for clip ' + (i + 1) + '">' +
+        '<input type="text" class="cap-in" maxlength="60" placeholder="Type your own caption" aria-label="Caption for clip ' + (i + 1) + ' (type your own)">' +
         '<div class="subs-wrap" hidden><textarea rows="3" maxlength="600" aria-label="Subtitles for clip ' + (i + 1) + '"></textarea><small class="subs-hint"></small></div>' +
         '<div class="acts"><button class="btn sm ghost" type="button">▶ Preview</button><label><input type="checkbox" checked> Include</label></div></div>';
       const inp = el.querySelector('input[type="text"]'); inp.value = m.caption;
@@ -728,14 +741,16 @@ footer a { color: inherit; }
       ctx.drawImage(v, (W - fw) / 2, y, fw, fh);
       ctx.restore();
     }
-    // top gradient for caption legibility
+    const style = (rt && rt.style) || "bold";
+    // top gradient for caption legibility (skipped when captions are off)
+    if (style !== "none") {
     const g = ctx.createLinearGradient(0, 0, 0, H * 0.34);
     g.addColorStop(0, "rgba(0,0,0,.55)"); g.addColorStop(1, "rgba(0,0,0,0)");
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H * 0.34);
+    }
 
     // hook caption with pop-in
-    const style = (rt && rt.style) || "bold";
-    const cap = style === "clean" ? (m.caption || "").trim() : (m.caption || "").toUpperCase();
+    const cap = style === "none" ? "" : style === "clean" ? (m.caption || "").trim() : (m.caption || "").toUpperCase();
     if (cap && style === "neon") {
       const fs = Math.round(W * 0.08);
       ctx.font = "700 " + fs + "px 'Chakra Petch', 'Arial Black', sans-serif";
@@ -1233,7 +1248,7 @@ footer a { color: inherit; }
     venc.ondequeue = kick;
     venc.configure(ecfg);
 
-    const rt = { tracker: layout === "smart" ? makeTracker() : null, subs: subs || null, pro: pro.active, style: pro.active ? $("optStyle").value : "bold" };
+    const rt = { tracker: layout === "smart" ? makeTracker() : null, subs: subs || null, pro: pro.active, style: pickStyle() };
     let si = 0, decDone = false, flushing = false, warmed = !rt.tracker;
     const feed = async () => {
       while (si < vSel.length && vdec.decodeQueueSize < 6 && frames.length < 12) {
@@ -1286,7 +1301,7 @@ footer a { color: inherit; }
     v.muted = false; v.volume = 1;
     await once(v, "loadedmetadata", 15000);
     const rt = { tracker: layout === "smart" ? makeTracker() : null, subs: subs || null, pro: pro.active,
-      style: pro.active ? $("optStyle").value : "bold" };
+      style: pickStyle() };
     // warm the smart-crop tracker on the half-second before the clip so it starts on the action
     if (rt.tracker && m.start > 0.6) {
       for (const dt of [0.6, 0.4, 0.2]) { await seek(v, m.start - dt); updateTracker(rt.tracker, v); }
