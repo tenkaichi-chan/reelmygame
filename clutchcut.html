@@ -811,7 +811,7 @@ footer.big-foot .wrap { display: block; }
     <div class="pb-row">
       <div class="pb-status"><span class="plan-chip" id="planChip">FREE</span><span id="planText">3 free clips a month, with a small watermark.</span></div>
       <div class="pb-actions" id="pbFree"><a class="btn sm" href="/#pricing">Get Pro</a><button class="btn sm ghost" id="haveKey" type="button" aria-expanded="false" aria-controls="keyForm">I have a key</button></div>
-      <div class="pb-actions" id="pbPro" hidden><a class="btn sm" id="buyTopup" href="#" target="_blank" rel="noopener" hidden>+10 clips · $4.99</a><button class="btn sm ghost" id="addTopup" type="button" hidden>Add top-up key</button><button class="btn sm ghost" id="manageSub" type="button">Manage subscription</button><button class="btn sm ghost" id="showKey" type="button">Show my key</button><button class="btn sm ghost" id="removeKey" type="button">Remove from this browser</button></div>
+      <div class="pb-actions" id="pbPro" hidden><a class="btn sm" id="buyTopup" href="#" target="_blank" rel="noopener" hidden>+10 clips · $2.99</a><button class="btn sm ghost" id="addTopup" type="button" hidden>Add top-up key</button><button class="btn sm ghost" id="manageSub" type="button">Manage subscription</button><button class="btn sm ghost" id="showKey" type="button">Show my key</button><button class="btn sm ghost" id="removeKey" type="button">Remove from this browser</button></div>
     </div>
     <div class="keybox" id="keyBox" hidden>
       <span>Your Pro key: keep it somewhere safe to unlock Pro in other browsers.</span>
@@ -891,7 +891,7 @@ footer.big-foot .wrap { display: block; }
   <section class="panel upsell" id="upsell">
     <div>
       <h3>Want this without the limits?</h3>
-      <p>Pro gives you 20 clips a month ($19.99/month), 40 clips a month ($39.99 every 3 months) or unlimited clips ($99.99/year), with no watermark, 60-second clips and the Neon and Clean caption styles. Run out mid-project? Add 10 more for $4.99.</p>
+      <p>Pro gives you 20 clips a month ($9.99/month), 40 clips a month ($19.99 every 3 months) or unlimited clips ($49.99/year), with no watermark, 60-second clips and the Neon and Clean caption styles. Run out mid-project? Add 10 more for $2.99.</p>
     </div>
     <a class="btn" href="/#pricing">See Pro <span aria-hidden="true">→</span></a>
   </section>
@@ -929,15 +929,15 @@ footer.big-foot .wrap { display: block; }
       <article class="card plan pro tilt reveal" style="--d:.15s">
         <span class="soon" id="proBadge">Best value</span>
         <h3>Pro</h3>
-        <div class="price"><span class="amt" id="proAmt">$99.99</span> <small id="proPer">/ year</small></div>
-        <p class="fine" id="proFine">That's $8.33 a month, billed yearly.</p>
+        <div class="price"><span class="amt" id="proAmt">$49.99</span> <small id="proPer">/ year</small></div>
+        <p class="fine" id="proFine">That's $4.17 a month, billed yearly.</p>
         <div class="deal"><span class="deal-chip" id="proDeal">No monthly cap</span></div>
         <ul>
           <li><span id="proClips"><b>Unlimited clips</b></span></li>
           <li><span><b>No watermark</b></span></li>
           <li>Up to 8 clips per video, up to 60 seconds each</li>
           <li>Neon and Clean caption styles</li>
-          <li id="proTopup"><span><b>Need more?</b> Add 10 extra clips for $4.99</span></li>
+          <li id="proTopup"><span><b>Need more?</b> Add 10 extra clips for $2.99</span></li>
         </ul>
         <button class="btn magnetic" id="proBuy" type="button">Get Pro yearly <span class="arr">→</span></button>
         <p class="guarantee"><b>14-day money-back guarantee</b> · cancel anytime</p>
@@ -968,7 +968,7 @@ footer.big-foot .wrap { display: block; }
       </details>
       <details class="reveal" style="--d:.15s">
         <summary>How does Pro work, and can I cancel? <span class="pm" aria-hidden="true"></span></summary>
-        <div class="ans">Monthly is $19.99 for 20 clips a month; quarterly is $39.99 every 3 months for 40 clips a month; yearly is $99.99 with unlimited clips. Checkout is handled securely by Gumroad (taxes included). Your receipt has a license key: paste it in the tool under "I have a key" and Pro unlocks: no watermark, up to 8 clips per video, 60-second clips and extra caption styles. Log in to keep Pro on every device. Your plan renews automatically. If you run out of clips mid-project, add 10 more for $4.99 (up to 5 times a month). Cancel anytime from your Gumroad receipt or the "Manage subscription" button in the tool, and get a full refund within 14 days.</div>
+        <div class="ans">Monthly is $9.99 for 20 clips a month; quarterly is $19.99 every 3 months for 40 clips a month; yearly is $49.99 with unlimited clips. Checkout is handled securely by Gumroad (taxes included). Your receipt has a license key: paste it in the tool under "I have a key" and Pro unlocks: no watermark, up to 8 clips per video, 60-second clips and extra caption styles. Log in to keep Pro on every device. Your plan renews automatically. If you run out of clips mid-project, add 10 more for $2.99 (up to 5 times a month). Cancel anytime from your Gumroad receipt or the "Manage subscription" button in the tool, and get a full refund within 14 days.</div>
       </details>
       <details class="reveal" style="--d:.18s">
         <summary>Which games does it work with? <span class="pm" aria-hidden="true"></span></summary>
@@ -1153,9 +1153,9 @@ footer.big-foot .wrap { display: block; }
   // ---------- pricing: billing switch + checkout ----------
   // Checkout is Gumroad (see /api/checkout).
   const PLANS = {
-    monthly: { amt: "$19.99", per: "/ month", fine: "Billed monthly. Cancel anytime.", clips: "<b>20 clips</b> a month", deal: "About $1 a clip", badge: "Most flexible", label: "monthly" },
-    quarterly: { amt: "$39.99", per: "/ 3 months", fine: "That's $13.33 a month, billed every 3 months. 2× the clips of monthly.", clips: "<b>40 clips</b> a month", deal: "About 33¢ a clip", badge: "Save 33%", label: "quarterly" },
-    yearly: { amt: "$99.99", per: "/ year", fine: "That's $8.33 a month, billed yearly. Make as many clips as you want.", clips: "<b>Unlimited clips</b>", deal: "No monthly cap", badge: "Best value", label: "yearly" }
+    monthly: { amt: "$9.99", per: "/ month", fine: "Billed monthly. Cancel anytime.", clips: "<b>20 clips</b> a month", deal: "About 50¢ a clip", badge: "Most flexible", label: "monthly" },
+    quarterly: { amt: "$19.99", per: "/ 3 months", fine: "That's $6.67 a month, billed every 3 months. 2× the clips of monthly.", clips: "<b>40 clips</b> a month", deal: "About 17¢ a clip", badge: "Save 33%", label: "quarterly" },
+    yearly: { amt: "$49.99", per: "/ year", fine: "That's $4.17 a month, billed yearly. Make as many clips as you want.", clips: "<b>Unlimited clips</b>", deal: "No monthly cap", badge: "Best value", label: "yearly" }
   };
   let billing = "yearly";
   const bm = document.getElementById("billMonthly"), by = document.getElementById("billYearly"), bq = document.getElementById("billQuarterly");
@@ -1833,7 +1833,7 @@ fetch("/api/auth",{method:"POST",headers:{"Content-Type":"application/json"},bod
     }
     $("renStatus").textContent = made + " clip" + (made === 1 ? "" : "s") + " ready";
     const speechNote = wantSpeech && !spoke ? " No subtitles were added: no speech was found and the boxes were empty." : "";
-    const topUpNote = topUps ? " " + topUps + " automatic top-up" + (topUps === 1 ? "" : "s") + " of " + (pro.boostClips || 10) + " clips added (" + (pro.boostPrice || "$4.99") + " each)." : "";
+    const topUpNote = topUps ? " " + topUps + " automatic top-up" + (topUps === 1 ? "" : "s") + " of " + (pro.boostClips || 10) + " clips added (" + (pro.boostPrice || "$2.99") + " each)." : "";
     say($("msg3"), made ? "Done. Download your clips and post them to YouTube Shorts or TikTok." + speechNote + topUpNote + limitNote : (limitNote.trim() || "Rendering failed. Try Chrome on a computer, or an MP4 (H.264) recording."), made ? "ok" : "err");
     state.rendering = false; $("renderBtn").disabled = false; $("analyzeBtn").disabled = false;
   }
@@ -2000,7 +2000,7 @@ fetch("/api/auth",{method:"POST",headers:{"Content-Type":"application/json"},bod
     $("planChip").textContent = pro.active ? "PRO" : "FREE";
     $("planText").textContent = pro.active
       ? (pro.unlimited ? (pro.plan || "Pro") + " · unlimited clips · no watermark, 60-second clips and every caption style."
-       : pro.quota ? (pro.plan || "Pro") + " · " + pro.remaining + " of " + pro.quota + " clips left this month" + (pro.boosts ? " (incl. " + pro.boosts + " top-up" + (pro.boosts === 1 ? "" : "s") + ")" : "") + " · need more? Add 10 clips for $4.99."
+       : pro.quota ? (pro.plan || "Pro") + " · " + pro.remaining + " of " + pro.quota + " clips left this month" + (pro.boosts ? " (incl. " + pro.boosts + " top-up" + (pro.boosts === 1 ? "" : "s") + ")" : "") + " · need more? Add 10 clips for $2.99."
                    : "No watermark, 60-second clips and every caption style.")
       : FREE_MONTHLY + " free clips a month · " + clipsLeft() + " left this month · small watermark.";
     $("pbFree").hidden = pro.active; $("pbPro").hidden = !pro.active;

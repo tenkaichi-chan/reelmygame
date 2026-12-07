@@ -65,10 +65,10 @@ Colours: every colour is a variable at the top of the `<style>` block in each pa
 | Plan | Price | Clips per calendar month |
 |---|---|---|
 | Free | $0 | 3 (counted in the browser, or on the account when logged in) |
-| Pro monthly | $19.99/month | 20 |
-| Pro quarterly | $39.99 every 3 months | 40 |
-| Pro yearly | $99.99/year | Unlimited |
-| Top-up | $4.99 | +10, up to 5 a month |
+| Pro monthly | $9.99/month | 20 |
+| Pro quarterly | $19.99 every 3 months | 40 |
+| Pro yearly | $49.99/year | Unlimited |
+| Top-up | $2.99 | +10, up to 5 a month |
 
 Pro also unlocks no watermark, up to 8 clips per video, 60-second clips and the Neon and Clean caption styles.
 

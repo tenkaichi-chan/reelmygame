@@ -8,7 +8,8 @@
 // POST /api/auth { action: "claim_free" }               -> { ok, user } | { ok:false, limit|needVerify }  reserve 1 free clip (server-enforced)
 // POST /api/auth { action: "verify_send" }              -> { ok }          (re)send the email-confirmation link
 // POST /api/auth { action: "verify_confirm", token }    -> { ok, user }    confirm the email from the link
-// Free clips need a signed-in account with a confirmed email (Google sign-in counts as confirmed).
+// POST /api/auth { action: "claim_trial" }              -> { ok } | { ok:false, limit }  1 clip a month per network, no account
+// The 5 monthly free clips need an account with a confirmed email (Google sign-in counts as confirmed).
 // Needs a D1 database bound as DB with migrations/0002_accounts.sql applied.
 
 import { sendMail, mailConfigured } from "./mailer.mjs";
@@ -291,6 +292,18 @@ export async function handleAuth(req, env, waitUntil = (p) => p) {
       const token = readCookie(req);
       if (token) await db.prepare("DELETE FROM sessions WHERE token_hash = ?").bind(await sha256(token)).run();
       return json({ ok: true }, 200, sessionCookie(null, req));
+    }
+
+    if (action === "claim_trial") {
+      // Only a salted hash of the network address is stored. IPv6 is cut to /64: one home gets many addresses.
+      const ip = req.headers.get("CF-Connecting-IP") || "";
+      if (!env.TRIAL_SALT || !ip) return json({ ok: false, error: "The no-account clip isn't available right now. Sign up for free clips." }, 503);
+      const net = ip.includes(":") ? new URL("http://[" + ip + "]").hostname.slice(1, -1).replace("::", ":0:0:0:0:").split(":").slice(0, 4).join(":") : ip;
+      const claimed = await db.prepare("INSERT INTO free_trials (ip_hash, period) VALUES (?1, ?2) ON CONFLICT DO NOTHING RETURNING ip_hash")
+        .bind(await sha256(env.TRIAL_SALT + net), month()).first();
+      if (!claimed) return json({ ok: false, limit: true, error: "The free clip without an account has been used on this network this month." }, 429);
+      await logEvent(env, { kind: "clip_trial" }, req);
+      return json({ ok: true });
     }
 
     const u = await currentUser(db, req);

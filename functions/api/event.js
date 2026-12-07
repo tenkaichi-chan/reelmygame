@@ -16,6 +16,10 @@ export const onRequestPost = async ({ request, env, waitUntil }) => {
     try { ref = b.ref ? new URL(b.ref).hostname : ""; } catch {}
     if (/(^|\.)bagu\.in$|pages\.dev$/.test(ref)) ref = "";
     waitUntil(logEvent(env, { kind: "view", path, ref }, request));
+  } else if (b.kind === "step") {
+    // funnel step on /try (file chosen, analysed, clip made, downloaded); fixed list so nobody can fill the table with junk
+    const s = String(b.step || "");
+    if (/^(file|sample|analyzed|made|download)(_sample)?$/.test(s)) waitUntil(logEvent(env, { kind: "step", path, detail: s }, request));
   } else if (b.kind === "error") {
     const msg = String(b.msg || "unknown error").slice(0, 400);
     waitUntil(onError(env, request, path, msg + (ua ? `\nBrowser: ${ua.slice(0, 150)}` : "")));

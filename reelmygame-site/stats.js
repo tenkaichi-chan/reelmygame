@@ -9,4 +9,6 @@
   window.addEventListener("error", (e) => { if (e.message) report(e.message + (e.filename ? " @ " + e.filename.split("/").pop() + ":" + e.lineno : "")); });
   window.addEventListener("unhandledrejection", (e) => report("Unhandled: " + ((e.reason && (e.reason.message || e.reason)) || "promise rejected")));
   window.bagReportError = report; // used by try.html when a clip fails to render
+  const seen = {}; // each funnel step once per page load
+  window.bagStep = (s) => { if (!seen[s]) { seen[s] = 1; send({ kind: "step", path: location.pathname, step: s }); } };
 })();

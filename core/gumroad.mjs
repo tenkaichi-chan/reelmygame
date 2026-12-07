@@ -8,7 +8,7 @@
 // Gumroad can't charge a saved card on its own, so top-ups are a one-click purchase plus pasting the top-up key.
 import { logEvent } from "./notify.mjs";
 
-// Clips per calendar month by billing period: $19.99/month -> 20, $39.99/3 months -> 40, $99.99/year -> unlimited.
+// Clips per calendar month by billing period: $9.99/month -> 20, $19.99/3 months -> 40, $49.99/year -> unlimited.
 // Usage is still counted for every plan (useful for spotting shared keys).
 const QUOTA = { monthly: 20, quarterly: 40, yearly: Infinity };
 const BOOST_CLIPS = 10, MAX_BOOSTS = 5;
@@ -79,7 +79,7 @@ export async function handleGumroadLicense(req, env, legacy) {
       const quota = unlimited ? null : QUOTA[plan] + boosts * BOOST_CLIPS;
       return { plan: PLAN_NAME[plan], status: p.subscription_cancelled_at ? "cancelled" : "active",
         cancelsAtEnd: !!p.subscription_cancelled_at, quota, used, remaining: unlimited ? null : Math.max(0, quota - used), unlimited, boosts, boosted: false,
-        boostClips: BOOST_CLIPS, boostPrice: "$4.99", maxBoosts: 0, manualBoosts: MAX_BOOSTS, topupUrl: unlimited ? null : (env.GUMROAD_TOPUP_URL || null), resets: nextReset() };
+        boostClips: BOOST_CLIPS, boostPrice: "$2.99", maxBoosts: 0, manualBoosts: MAX_BOOSTS, topupUrl: unlimited ? null : (env.GUMROAD_TOPUP_URL || null), resets: nextReset() };
     };
 
     if (body.action === "validate") return json({ ok: true, ...info() });
@@ -96,10 +96,10 @@ export async function handleGumroadLicense(req, env, legacy) {
       const i = info();
       return json({ ok: false, limit: true, ...i,
         error: i.remaining > 0
-          ? `You have ${i.remaining} Pro clip${i.remaining === 1 ? "" : "s"} left this month. Make fewer clips, or add 10 more for $4.99.`
+          ? `You have ${i.remaining} Pro clip${i.remaining === 1 ? "" : "s"} left this month. Make fewer clips, or add 10 more for $2.99.`
           : boosts >= MAX_BOOSTS
           ? `You've used all ${i.quota} clips this month, including the maximum ${MAX_BOOSTS} top-ups. Clips reset on ${nextReset().slice(0, 10)}.`
-          : `You've used all ${i.quota} Pro clips this month. Get 10 more for $4.99 (one click on Gumroad), then paste the top-up key under "Add top-up". Or wait until ${nextReset().slice(0, 10)}.` });
+          : `You've used all ${i.quota} Pro clips this month. Get 10 more for $2.99 (one click on Gumroad), then paste the top-up key under "Add top-up". Or wait until ${nextReset().slice(0, 10)}.` });
     }
 
     if (body.action === "topup") {

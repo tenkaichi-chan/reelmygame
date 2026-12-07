@@ -1,5 +1,6 @@
 // Builds Hypecut promo Shorts in the "big word-by-word caption" style: voiceover + kinetic captions + app screenshot pop-up.
 // usage: node work/make-shorts.mjs   (needs ffmpeg + Windows SAPI voice). Output: marketing/shorts/*.mp4
+import "./_low-priority.mjs"; // low priority so renders don't freeze the PC
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";

@@ -84,4 +84,4 @@ Same text, but "gameplay recordings" and "game creators" throughout.
 
 ## 7. Pro is on sale (since 24 Nov 2026, via Gumroad)
 
-Pro can now be bought: $19.99/month (20 clips) or $99.99/year (80 clips), from the site's pricing section. It's fine to mention Pro in posts now; keep the free tool as the main call to action ("try it free"), and only quote prices and allowances that match the site. No fake "limited time" offers.
+Pro can now be bought: $9.99/month (20 clips), $19.99 every 3 months (40 clips a month) or $49.99/year (unlimited clips); top-up $2.99 for 10 clips (prices lowered on 6 Dec 2026), from the site's pricing section. It's fine to mention Pro in posts now; keep the free tool as the main call to action ("try it free"), and only quote prices and allowances that match the site. No fake "limited time" offers.

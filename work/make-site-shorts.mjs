@@ -2,6 +2,7 @@
 // hook card in a white rounded box -> "GO TO <url>" with a typed address bar -> real screen captures of the site in use
 // (slow zoom on the part that matters) with step boxes -> payoff -> CTA. Voice: Kokoro (local, free). Word-by-word captions.
 // usage: node work/make-site-shorts.mjs   Output: marketing/shorts/site-*.mp4
+import "./_low-priority.mjs"; // low priority so renders don't freeze the PC
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 
