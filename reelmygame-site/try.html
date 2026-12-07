@@ -717,8 +717,8 @@ footer a { color: inherit; }
     ctx.save();
     ctx.fillStyle = "#0b0918"; ctx.fillRect(0, 0, W, H);
     const vw = srcW(v), vh = srcH(v);
-    const portrait = vh > vw;
-    if (portrait) {
+    // only a video that is already about 9:16 (or narrower) fills the screen; squarer ones use the chosen layout
+    if (vw / vh <= W / H * 1.05) {
       drawCover(ctx, v, W, H);
     } else if (layout === "smart") {
       if (rt && rt.tracker) updateTracker(rt.tracker, v);
@@ -732,8 +732,8 @@ footer a { color: inherit; }
       drawCover(ctx, v, W, H);
       ctx.filter = "none";
       ctx.fillStyle = "rgba(11,9,24,.35)"; ctx.fillRect(0, 0, W, H);
-      // full frame, slightly zoomed so it fills more of the screen
-      const zoom = 1.18;
+      // full frame: 16:9 is zoomed slightly to fill more of the screen, 3:2 and squarer keeps its sides
+      const zoom = Math.max(1, Math.min(1.18, vw / vh / (16 / 9) * 1.18));
       const fw = W * zoom, fh = fw * vh / vw;
       const y = (H - fh) / 2 + H * 0.03;
       ctx.save();
