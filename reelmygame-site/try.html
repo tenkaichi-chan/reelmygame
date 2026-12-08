@@ -403,12 +403,20 @@ footer a { color: inherit; }
   // Sample: our own footage, so clips made from it don't count against any allowance.
   $("sampleBtn").addEventListener("click", async () => {
     const b = $("sampleBtn"); b.disabled = true; b.textContent = "Loading sample…";
+    let f = null;
     try {
       const r = await fetch("/examples/sample-gameplay.mp4");
       if (!r.ok) throw new Error(r.status);
-      await setFile(new File([await r.blob()], "sample-gameplay.mp4", { type: "video/mp4" }), true);
+      f = new File([await r.blob()], "sample-gameplay.mp4", { type: "video/mp4" });
+      await setFile(f, true);
     } catch (_) { say($("msg1"), "Couldn't load the sample. Check your connection and try again.", "err"); }
     b.disabled = false; b.textContent = "Try a sample video";
+    // One click goes all the way to finished clips, unless the visitor switches to their own video meanwhile.
+    if (!f || state.file !== f || $("analyzeBtn").disabled) return;
+    await analyze();
+    // The slow recorder needs a click on this page for sound; without one, leave "Make my clips" to the visitor.
+    const clicked = !navigator.userActivation || navigator.userActivation.hasBeenActive;
+    if (state.file === f && state.moments.length && (fastSupported() || clicked)) await renderAll();
   });
   if (/[?&]sample=1/.test(location.search)) { history.replaceState(null, "", "/try"); $("sampleBtn").click(); }
 
