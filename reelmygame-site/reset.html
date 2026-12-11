@@ -67,8 +67,19 @@ h1, h2 { font-variation-settings: "wdth" 112; font-weight: 800; }
 .final .btn:not(.ghost) { animation: none; }
 </style>
 <script src="/stats.js" defer></script>
+<link rel="stylesheet" href="/site-chrome.css?v=2">
 </head>
-<body>
+<body class="bn-auth">
+<header class="bn">
+  <div class="bn-in">
+    <a class="bn-logo" href="/" aria-label="Bagu home"><img src="/logo-mark.svg?v=2" alt="" width="26" height="26"><span>Bagu</span></a>
+    <nav class="bn-products" aria-label="Products"><a href="/" aria-current="page">Clips</a><a href="/studio">Studio</a></nav>
+    <nav class="bn-links" aria-label="Main"><a href="/#pricing">Pricing</a><a href="/guides/">Guides</a><a href="/login" data-acct>Log in</a><a class="bn-cta" href="/try">Try it free</a></nav>
+    <details class="bn-menu"><summary aria-label="Menu"><i></i><i></i><i></i></summary>
+      <div class="bn-sheet"><a href="/">Bagu Clips</a><a href="/studio">Bagu Studio</a><a href="/#pricing">Pricing</a><a href="/guides/">Guides</a><a href="/login" data-acct>Log in</a><a class="bn-cta" href="/try">Try it free</a></div>
+    </details>
+  </div>
+</header>
 <div class="page-aurora" data-aurora data-height=".38" aria-hidden="true"></div>
 <main>
   <a class="back" href="/login">← Log in</a>

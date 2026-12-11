@@ -35,6 +35,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
 <link rel="stylesheet" href="/styles.css">
 <script src="/stats.js" defer></script>
+<link rel="stylesheet" href="/site-chrome.css?v=2">
 </head>
 <body>
 <a class="skip" href="/try">Skip to the free tool</a>
@@ -43,31 +44,16 @@
 <div class="cursor-glow" id="glow" aria-hidden="true"></div>
 <div class="scroll-bar" id="scrollBar" aria-hidden="true"></div>
 
-<nav class="top" id="nav" aria-label="Main">
-  <div class="wrap">
-    <a class="logo" href="#top"><span class="logo-mark" aria-hidden="true"></span>Bagu</a>
-    <div class="links">
-      <a href="#demo">How it works</a>
-      <a href="#features">Features</a>
-      <a href="/studio">Studio</a>
-      <a href="#pricing">Pricing</a>
-      <a href="#faq">FAQ</a>
-      <a href="/login" data-acct>Log in</a>
-      <a class="btn magnetic" href="/try">Try it free</a>
-      <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><i></i><i></i><i></i></button>
-    </div>
+<header class="bn bn-overlay" id="nav">
+  <div class="bn-in">
+    <a class="bn-logo" href="/" aria-label="Bagu home"><img src="/logo-mark.svg?v=2" alt="" width="26" height="26"><span>Bagu</span></a>
+    <nav class="bn-products" aria-label="Products"><a href="/" aria-current="page">Clips</a><a href="/studio">Studio</a></nav>
+    <nav class="bn-links" aria-label="Main"><a href="/#pricing">Pricing</a><a href="/guides/">Guides</a><a href="/login" data-acct>Log in</a><a class="bn-cta" href="/try">Try it free</a></nav>
+    <details class="bn-menu"><summary aria-label="Menu"><i></i><i></i><i></i></summary>
+      <div class="bn-sheet"><a href="/">Bagu Clips</a><a href="/studio">Bagu Studio</a><a href="/#pricing">Pricing</a><a href="/guides/">Guides</a><a href="/login" data-acct>Log in</a><a class="bn-cta" href="/try">Try it free</a></div>
+    </details>
   </div>
-</nav>
-<div class="mobile-menu" id="mobileMenu" aria-label="Menu">
-  <a href="#demo">How it works</a>
-  <a href="#features">Features</a>
-  <a href="/studio">Studio</a>
-  <a href="#pricing">Pricing</a>
-  <a href="#faq">FAQ</a>
-  <a href="/login" data-acct>Log in</a>
-  <a href="/signup" data-acct-signup>Sign up</a>
-  <a class="btn" href="/try">Try it free <span class="arr">→</span></a>
-</div>
+</header>
 <div class="sticky-cta" id="stickyCta"><a class="btn" href="/try">Try it free <span class="arr">→</span></a></div>
 
 <header class="hero" id="top">
@@ -400,21 +386,18 @@
   </div>
 </section>
 
-<footer class="big-foot">
-  <div class="wrap">
-    <div class="foot-grid">
-      <div class="foot-brand">
-        <a class="logo" href="#top"><span class="logo-mark" aria-hidden="true"></span>Bagu</a>
-        <p>Turn gameplay recordings into vertical, captioned clips. In your browser, nothing uploaded.</p>
-        <a class="btn" href="/try">Try it free <span class="arr">→</span></a>
-      </div>
-      <nav class="foot-col" aria-label="Product"><b>Product</b><a href="/try">Free tool</a><a href="#demo">How it works</a><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="/studio">Studio</a></nav>
-      <nav class="foot-col" aria-label="Guides"><b>Guides</b><a href="/guides/gameplay-to-youtube-shorts">Gameplay to Shorts</a><a href="/guides/stream-vod-to-shorts">Stream VOD to Shorts</a><a href="/guides/horizontal-gameplay-to-vertical-video">Horizontal to vertical</a><a href="/guides/make-gameplay-clips-without-uploading">Clips without uploading</a><a href="/guides/">All guides</a></nav>
-      <nav class="foot-col" aria-label="Account"><b>Account</b><a href="/login">Log in</a><a href="/signup">Sign up</a><a href="/reset">Reset password</a></nav>
-      <nav class="foot-col" aria-label="Help"><b>Help</b><a href="mailto:sehbag11@gmail.com">sehbag11@gmail.com</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/refunds">Refunds</a></nav>
+<footer class="bf">
+  <div class="bf-in">
+    <div class="bf-grid">
+      <div class="bf-brand"><a class="bn-logo" href="/" aria-label="Bagu home"><img src="/logo-mark.svg?v=2" alt="" width="26" height="26"><span>Bagu</span></a>
+        <p>Best Action Gameplay, Uploaded. Bagu Clips turns gameplay into Shorts and TikToks. Bagu Studio runs the rest of your YouTube channel.</p></div>
+      <nav aria-label="Products"><b>Products</b><a href="/try">Bagu Clips</a><a href="/studio">Bagu Studio</a><a href="/#pricing">Clips pricing</a><a href="/studio/pricing">Studio pricing</a></nav>
+      <nav aria-label="Guides"><b>Guides</b><a href="/guides/gameplay-to-youtube-shorts">Gameplay to Shorts</a><a href="/guides/stream-vod-to-shorts">Stream VOD to Shorts</a><a href="/guides/horizontal-gameplay-to-vertical-video">Horizontal to vertical</a><a href="/guides/make-gameplay-clips-without-uploading">Clips without uploading</a><a href="/guides/">All guides</a></nav>
+      <nav aria-label="Account"><b>Account</b><a href="/login">Clips log in</a><a href="/studio/login">Studio log in</a><a href="/reset">Reset password</a></nav>
+      <nav aria-label="Help"><b>Help</b><a href="mailto:sehbag11@gmail.com">Contact us</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/refunds">Refunds</a><a href="/studio/terms">Studio terms</a><a href="/studio/privacy">Studio privacy</a></nav>
     </div>
-    <div class="foot-word gradient-text" data-gradient-text data-colors="#c7d2fe,#818cf8,#6366f1,#818cf8" aria-hidden="true"><span class="gradient-text__glow">BAGU</span><span class="gradient-text__content">BAGU</span></div>
-    <div class="foot-base"><span>© 2026 Bagu · Turn your gameplay into Shorts</span><span class="fullform">Fun fact: <b>B</b>est <b>A</b>ction <b>G</b>ameplay, <b>U</b>ploaded.</span><a href="#top">Back to top ↑</a></div>
+    <div class="bf-word" aria-hidden="true">BAGU</div>
+    <div class="bf-base"><span>© 2026 Bagu</span><span>YouTube is a trademark of Google LLC. Bagu is not affiliated with or endorsed by YouTube or Google.</span></div>
   </div>
 </footer>
 
@@ -633,12 +616,12 @@
   const burger = document.getElementById("burger");
   function setMenu(open) {
     document.body.classList.toggle("menu-open", open);
-    burger.setAttribute("aria-expanded", String(open));
-    burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    burger?.setAttribute("aria-expanded", String(open));
+    burger?.setAttribute("aria-label", open ? "Close menu" : "Open menu");
     if (lenis) open ? lenis.stop() : lenis.start();
     document.body.style.overflow = open ? "hidden" : "";
   }
-  burger.addEventListener("click", () => setMenu(!document.body.classList.contains("menu-open")));
+  burger?.addEventListener("click", () => setMenu(!document.body.classList.contains("menu-open")));
   // capture phase: close the menu (and restart smooth scrolling) before the scroll-to-section handler runs
   document.querySelectorAll("#mobileMenu a").forEach(a => a.addEventListener("click", () => setMenu(false), { capture: true }));
   addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
