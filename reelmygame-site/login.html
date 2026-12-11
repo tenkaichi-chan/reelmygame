@@ -2,6 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>// One login for bagu.in: Clips and Studio share the Studio login. ?local=1 keeps the old Clips form.
+(function(){var q=new URLSearchParams(location.search);if(q.get("local"))return;var n=q.get("next")||"/try";if(!/^\/(?![\/\\])/.test(n))n="/try";
+location.replace("/studio/"+(location.pathname.indexOf("signup")>-1||q.get("mode")==="signup"?"signup":"login")+"?next="+encodeURIComponent("/~"+n));})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Log in · Bagu</title>
 <link rel="canonical" href="https://bagu.in/login">

@@ -40,10 +40,51 @@ function sameHex(a, b) { // constant-time compare
 }
 
 function json(body, status = 200, cookie) {
-  const h = { "Content-Type": "application/json", "Cache-Control": "no-store" };
-  if (cookie) h["Set-Cookie"] = cookie;
+  const h = new Headers({ "Content-Type": "application/json", "Cache-Control": "no-store" });
+  for (const c of [].concat(cookie || [])) h.append("Set-Cookie", c);
   return new Response(JSON.stringify(body), { status, headers: h });
 }
+
+// ---- One login for bagu.in: someone logged in to Bagu Studio (Supabase, same bagu.in cookie jar) is logged in here too ----
+// Env: SUPABASE_URL, SUPABASE_ANON_KEY (both public).
+const sbCookie = (env) => `sb-${new URL(env.SUPABASE_URL).hostname.split(".")[0]}-auth-token`;
+export function studioToken(req, env) {
+  if (!env.SUPABASE_URL || !env.SUPABASE_ANON_KEY) return null;
+  const jar = {};
+  for (const c of (req.headers.get("Cookie") || "").split(/;\s*/)) { const i = c.indexOf("="); if (i > 0) jar[c.slice(0, i)] = c.slice(i + 1); }
+  const name = sbCookie(env);
+  let raw = jar[name] ?? (jar[name + ".0"] !== undefined ? [0, 1, 2, 3, 4, 5, 6, 7].map((i) => jar[`${name}.${i}`] ?? "").join("") : null);
+  if (!raw) return null;
+  try {
+    raw = decodeURIComponent(raw);
+    const text = raw.startsWith("base64-") ? new TextDecoder().decode(b64url(raw.slice(7))) : raw;
+    return JSON.parse(text).access_token || null;
+  } catch { return null; }
+}
+const sbFetch = (env, path, token, init = {}) =>
+  fetch(env.SUPABASE_URL + path, { ...init, headers: { apikey: env.SUPABASE_ANON_KEY, Authorization: "Bearer " + token } });
+async function studioUser(req, env) {
+  const token = studioToken(req, env);
+  if (!token) return null;
+  const r = await sbFetch(env, "/auth/v1/user", token); // Supabase checks the token; the cookie alone is never trusted
+  if (!r.ok) return null;
+  const u = await r.json();
+  const providers = u?.app_metadata?.providers || [u?.app_metadata?.provider];
+  return u?.email ? { email: String(u.email).toLowerCase(), google: providers.includes("google"), token } : null;
+}
+// A licence key activated in Studio (Billing) unlocks Clips too. RLS limits the read to the user's own workspaces.
+async function studioKey(env, token) {
+  const r = await sbFetch(env, "/rest/v1/subscriptions?select=gumroad_license&gumroad_license=not.is.null&limit=1", token).catch(() => null);
+  const rows = r && r.ok ? await r.json() : [];
+  return rows[0]?.gumroad_license || null;
+}
+// Logging out of Clips logs out of Studio too: clear Supabase's cookie (and its chunks).
+const studioLogoutCookies = (env, req) => {
+  if (!env.SUPABASE_URL) return [];
+  const secure = new URL(req.url).protocol === "https:" ? "; Secure" : "";
+  const name = sbCookie(env);
+  return [name, ...[0, 1, 2, 3, 4].map((i) => `${name}.${i}`)].map((n) => `${n}=; Path=/; SameSite=Lax; Max-Age=0${secure}`);
+};
 const sessionCookie = (token, req) => {
   const secure = new URL(req.url).protocol === "https:" ? "; Secure" : "";
   return token
@@ -291,7 +332,9 @@ export async function handleAuth(req, env, waitUntil = (p) => p) {
     if (action === "logout") {
       const token = readCookie(req);
       if (token) await db.prepare("DELETE FROM sessions WHERE token_hash = ?").bind(await sha256(token)).run();
-      return json({ ok: true }, 200, sessionCookie(null, req));
+      const st = studioToken(req, env);
+      if (st) await sbFetch(env, "/auth/v1/logout?scope=local", st, { method: "POST" }).catch(() => {});
+      return json({ ok: true }, 200, [sessionCookie(null, req), ...studioLogoutCookies(env, req)]);
     }
 
     if (action === "claim_trial") {
@@ -307,7 +350,36 @@ export async function handleAuth(req, env, waitUntil = (p) => p) {
     }
 
     const u = await currentUser(db, req);
-    if (action === "me") return json({ ok: true, user: publicUser(u) });
+    if (action === "me") {
+      if (u) {
+        if (!u.pro_key) { // picks up a key activated in Studio since
+          const st = studioToken(req, env), key = st && await studioKey(env, st);
+          if (key) { await db.prepare("UPDATE users SET pro_key = ?1 WHERE user_id = ?2").bind(key, u.user_id).run(); return json({ ok: true, user: publicUser({ ...u, pro_key: key }) }); }
+        }
+        return json({ ok: true, user: publicUser(u) });
+      }
+      const s = await studioUser(req, env).catch(() => null);
+      if (!s) return json({ ok: true, user: null });
+      let du = await db.prepare("SELECT * FROM users WHERE email = ?").bind(s.email).first();
+      // Studio doesn't confirm emails, so only a Google sign-in may enter an existing Clips account.
+      if (du && !s.google) return json({ ok: true, user: null });
+      if (!du) {
+        const userId = "usr_" + randHex(12);
+        await db.prepare("INSERT INTO users (user_id, email, pass_hash, pass_salt, email_verified, email_canon) VALUES (?1, ?2, '', '', ?3, ?4)")
+          .bind(userId, s.email, s.google ? 1 : 0, canonEmail(s.email)).run();
+        du = await db.prepare("SELECT * FROM users WHERE user_id = ?").bind(userId).first();
+        waitUntil(onSignup(env, req, s.email, "Bagu Studio login"));
+      } else if (!du.email_verified) {
+        await db.prepare("UPDATE users SET email_verified = 1 WHERE user_id = ?").bind(du.user_id).run();
+        du = { ...du, email_verified: 1 };
+      }
+      if (!du.pro_key) {
+        const key = await studioKey(env, s.token);
+        if (key) { await db.prepare("UPDATE users SET pro_key = ?1 WHERE user_id = ?2").bind(key, du.user_id).run(); du = { ...du, pro_key: key }; }
+      }
+      const token = await startSession(db, du.user_id); // Clips' own 30-day session from here on
+      return json({ ok: true, user: publicUser(du) }, 200, sessionCookie(token, req));
+    }
     if (!u) return json({ ok: false, error: "Please log in." }, 401);
 
     if (action === "link_key") {
