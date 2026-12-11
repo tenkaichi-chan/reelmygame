@@ -36,3 +36,4 @@ marketing/shorts/
 .playwright-mcp/
 .aider*
 test-try.mjs
+.secrets/
