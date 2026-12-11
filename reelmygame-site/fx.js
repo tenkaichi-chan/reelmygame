@@ -9,7 +9,7 @@
 
   /* ================= Aurora (port of React Bits Aurora) ================= */
   function aurora(container, opts) {
-    const o = Object.assign({ stops: ["#b14dff", "#ff3d8b", "#ffd23f"], amplitude: 1.1, blend: 0.55, speed: 0.9, height: 0.36, scale: 1, glow: 0.7, brightness: .9, layers: 2 }, opts);
+    const o = Object.assign({ stops: ["#6366f1", "#818cf8", "#a5b4fc"], amplitude: 1.1, blend: 0.55, speed: 0.9, height: 0.36, scale: 1, glow: 0.7, brightness: .9, layers: 2 }, opts);
     const canvas = document.createElement("canvas");
     canvas.setAttribute("aria-hidden", "true");
     container.appendChild(canvas);
@@ -148,7 +148,7 @@ float fade=ss(0.0,0.7,uReveal);float strength=clamp(uBrightness,0.0,2.0);glow*=f
     });
     const bw = W / N;
     svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
-    svg.innerHTML = `<defs><linearGradient id="mgG" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#b14dff"/><stop offset=".6" stop-color="#ff3d8b"/><stop offset="1" stop-color="#ffd23f"/></linearGradient></defs>` +
+    svg.innerHTML = `<defs><linearGradient id="mgG" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#6366f1"/><stop offset=".6" stop-color="#818cf8"/><stop offset="1" stop-color="#a5b4fc"/></linearGradient></defs>` +
       vals.map((v, i) => { const h = Math.max(4, v * (H - 14)); const hot = peaks.some(([p]) => Math.abs(i / (N - 1) - p) < .03);
         return `<rect class="mg-bar${hot ? " hot" : ""}" x="${(i * bw + 1).toFixed(1)}" y="${(H - h).toFixed(1)}" width="${(bw - 2).toFixed(1)}" height="${h.toFixed(1)}" rx="2" style="--i:${i}"/>`; }).join("") +
       peaks.map(([p], k) => `<rect class="mg-pick" style="--k:${k}" x="${((p - .045) * W).toFixed(1)}" y="2" width="${(.09 * W).toFixed(1)}" height="${H - 4}" rx="8"/>`).join("");
@@ -242,7 +242,7 @@ float fade=ss(0.0,0.7,uReveal);float strength=clamp(uBrightness,0.0,2.0);glow*=f
 
   /* ================= GradientText (port of React Bits GradientText, linear + yoyo) ================= */
   function gradientText(el) {
-    const colors = (el.dataset.colors || "#ffd23f,#ff3d8b,#b14dff").split(",");
+    const colors = (el.dataset.colors || "#c7d2fe,#818cf8,#6366f1").split(",");
     const speed = parseFloat(el.dataset.speed || "8"), scale = 3, angle = parseFloat(el.dataset.angle || "90");
     const loop = [...colors, colors[0]], period = 100 * scale;
     const paint = (time) => {

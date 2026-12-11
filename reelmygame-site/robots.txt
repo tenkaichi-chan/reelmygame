@@ -1,5 +1,8 @@
 User-agent: *
 Allow: /
 Disallow: /api/
+Disallow: /studio/app
+Disallow: /studio/api/
+Disallow: /studio/admin
 
 Sitemap: https://bagu.in/sitemap.xml

@@ -14,7 +14,7 @@
 <title>Try Bagu free: make Shorts from your gameplay</title>
 <meta property="og:site_name" content="Bagu">
 <meta name="description" content="Drop in a gameplay recording and get vertical, captioned clips for YouTube Shorts and TikTok. Free, in your browser, nothing uploaded.">
-<meta name="theme-color" content="#0b0918">
+<meta name="theme-color" content="#0f0f0f">
 <meta property="og:title" content="Try Bagu free: turn gameplay into Shorts">
 <meta property="og:description" content="Drop in a gameplay recording, get vertical captioned clips. Free, runs in your browser, nothing uploaded.">
 <meta property="og:type" content="website">
@@ -33,14 +33,14 @@
 <meta name="apple-mobile-web-app-title" content="Bagu">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
 <style>
 :root {
-  --bg: #0b0918; --bg-2: #120f27; --panel: #19153a; --line: #2c2760;
-  --fg: #f4f2ff; --muted: #a9a4d4; --hot: #ff3d8b; --hot-2: #b14dff;
-  --cta: #ffd23f; --cta-ink: #1a1300; --ok: #3ee6a8;
-  --f-display: "Chakra Petch", "Arial Black", system-ui, sans-serif;
-  --f-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --bg: #0f0f0f; --bg-2: #161616; --panel: #1a1a1a; --line: #303030;
+  --fg: #ededed; --muted: #a3a3a3; --hot: #818cf8; --hot-2: #a5b4fc;
+  --cta: #f5f5f5; --cta-ink: #0f0f0f; --ok: #3ccf6a;
+  --f-display: "Archivo", system-ui, sans-serif;
+  --f-body: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
   --f-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
   --ease: cubic-bezier(.2, .8, .2, 1); --ease-back: cubic-bezier(.34, 1.56, .64, 1);
   color-scheme: dark;
@@ -53,7 +53,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--f-
 .wrap { max-width: 1100px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 h1, h2, h3 { font-family: var(--f-display); line-height: 1.04; margin: 0; text-wrap: balance; text-transform: uppercase; }
 p { margin: 0; }
-.grad { background: linear-gradient(100deg, var(--cta), #ff9a3d 30%, var(--hot) 60%, var(--hot-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.grad { background: linear-gradient(100deg, var(--cta), #a5b4fc 30%, var(--hot) 60%, var(--hot-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .aurora { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
 .aurora i { position: absolute; border-radius: 50%; filter: blur(100px); opacity: .25; }
 .aurora i:nth-child(1) { width: 50vmax; height: 50vmax; background: var(--hot); top: -25vmax; right: -18vmax; animation: d1 26s ease-in-out infinite alternate; }
@@ -119,7 +119,7 @@ header.intro p { color: var(--muted); font-size: 1.08rem; max-width: 60ch; }
 .drop:hover, .drop.over { background: color-mix(in srgb, var(--cta) 7%, transparent); }
 .drop:hover::before, .drop.over::before { background: repeating-linear-gradient(90deg, var(--cta) 0 10px, transparent 10px 18px); animation: march .8s linear infinite; }
 @keyframes march { to { background-position: 18px 0; } }
-.drop strong { font-family: var(--f-display); font-size: clamp(1.2rem, 3vw, 1.6rem); text-transform: uppercase; }
+.drop strong { font-family: var(--f-display); font-size: clamp(1.2rem, 3vw, 1.6rem); text-transform: none; letter-spacing: -.02em; }
 .drop span { color: var(--muted); font-size: .92rem; }
 .drop input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
 .drop .big-ico { width: 64px; height: 64px; border-radius: 18px; display: grid; place-items: center; background: var(--bg); box-shadow: inset 0 0 0 1px var(--line), 0 0 30px -6px var(--hot); margin-bottom: 4px; }
@@ -140,7 +140,7 @@ header.intro p { color: var(--muted); font-size: 1.08rem; max-width: 60ch; }
 .keybox { margin-top: 12px; padding: 12px 14px; border-radius: 14px; background: var(--bg); box-shadow: inset 0 0 0 1px var(--cta); display: grid; gap: 8px; color: var(--muted); font-size: .86rem; }
 .keyrow { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
 .keyrow code { font-family: var(--f-mono); font-size: 1rem; color: var(--fg); letter-spacing: .04em; user-select: all; word-break: break-all; }
-option[disabled] { color: #6d6799; }
+option[disabled] { color: #6b7280; }
 .settings label { display: grid; gap: 6px; font-family: var(--f-mono); font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); min-width: 0; }
 select, input[type="text"] { font: inherit; font-family: var(--f-body); text-transform: none; letter-spacing: 0; font-size: .95rem; background: var(--bg); color: var(--fg); border: 0; box-shadow: inset 0 0 0 1px var(--line); border-radius: 12px; padding: 11px 12px; width: 100%; min-width: 0; transition: box-shadow .25s; }
 select:hover, input[type="text"]:hover { box-shadow: inset 0 0 0 1px var(--muted); }
@@ -220,6 +220,19 @@ footer .wrap { display: flex; justify-content: space-between; gap: 14px; flex-wr
 footer a { color: inherit; }
 .hidden-video { position: fixed; left: 0; bottom: 0; width: 2px; height: 2px; opacity: .01; pointer-events: none; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .001s !important; transition-duration: .001s !important; } .aurora { display: none; } }
+
+/* ---- Shared Bagu look: neutral dark, one indigo, sentence-case headings ---- */
+h1, h2, h3, h4, .hero h1, summary, .logo, .btn, .mobile-menu a, .card h3, .step h3, .plan h3,
+.bento-card h3, .ss-text h3, .for-card h3, .foot-word, .done-card .big, .grad, .mg-phone .cap,
+.scene .cap, .sv-cap, .capviz b { text-transform: none; letter-spacing: -.02em; }
+h1, h2 { font-variation-settings: "wdth" 112; font-weight: 800; }
+.btn::after { display: none !important; }
+.btn { border-radius: 12px; font-size: 1rem; letter-spacing: 0; font-weight: 600; text-transform: none; }
+.grain { opacity: .025; }
+.aurora i { opacity: .12; }
+.aurora i:nth-child(2) { opacity: .1; }
+.cursor-glow { display: none; }
+.final .btn:not(.ghost) { animation: none; }
 </style>
 <script src="/stats.js" defer></script>
 </head>
@@ -230,7 +243,7 @@ footer a { color: inherit; }
 <nav class="top">
   <div class="wrap">
     <a class="logo" href="/"><span class="logo-mark" aria-hidden="true"></span>Bagu<small>FREE DEMO</small></a>
-    <div class="nav-acct" id="account"><span id="acctEmail" hidden></span><a class="btn sm ghost" id="acctLogin" href="/login?next=/try">Log in</a><a class="btn sm" id="acctSignup" href="/signup?next=/try">Sign up</a><button class="btn sm ghost" id="acctLogout" type="button" hidden>Log out</button></div>
+    <div class="nav-acct" id="account"><a class="btn sm ghost" href="/studio">Studio</a><span id="acctEmail" hidden></span><a class="btn sm ghost" id="acctLogin" href="/login?next=/try">Log in</a><a class="btn sm" id="acctSignup" href="/signup?next=/try">Sign up</a><button class="btn sm ghost" id="acctLogout" type="button" hidden>Log out</button></div>
   </div>
 </nav>
 
@@ -739,7 +752,7 @@ footer a { color: inherit; }
 
   function drawFrame(ctx, v, W, H, t, len, m, layout, game, rt) {
     ctx.save();
-    ctx.fillStyle = "#0b0918"; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = "#0f0f0f"; ctx.fillRect(0, 0, W, H);
     const vw = srcW(v), vh = srcH(v);
     // only a video that is already about 9:16 (or narrower) fills the screen; squarer ones use the chosen layout
     if (vw / vh <= W / H * 1.05) {
@@ -785,9 +798,9 @@ footer a { color: inherit; }
       lines.forEach((ln, i) => {
         const y = (i - (lines.length - 1) / 2) * fs * 1.1;
         const last = i === lines.length - 1;
-        ctx.shadowColor = last ? "#3ef0ff" : "#ff3d8b"; ctx.shadowBlur = fs * 0.55;
+        ctx.shadowColor = last ? "#3ef0ff" : "#818cf8"; ctx.shadowBlur = fs * 0.55;
         ctx.lineWidth = fs * 0.07; ctx.strokeStyle = "rgba(0,0,0,.45)"; ctx.strokeText(ln, 0, y);
-        ctx.fillStyle = last ? "#c9fbff" : "#ffe3f0"; ctx.fillText(ln, 0, y); ctx.fillText(ln, 0, y);
+        ctx.fillStyle = last ? "#eef2ff" : "#e0e7ff"; ctx.fillText(ln, 0, y); ctx.fillText(ln, 0, y);
       });
       ctx.restore();
     } else if (cap && style === "clean") {
@@ -799,7 +812,7 @@ footer a { color: inherit; }
       const slide = t < 0.4 ? (1 - Math.pow(1 - t / 0.4, 3)) : 1;
       ctx.save(); ctx.translate(W / 2, H * 0.15 + (1 - slide) * 30); ctx.globalAlpha = slide;
       ctx.fillStyle = "rgba(11,9,24,.82)"; roundRect(ctx, -bw / 2, -bh / 2, bw, bh, fs * 0.5); ctx.fill();
-      ctx.fillStyle = "#ffd23f"; roundRect(ctx, -bw / 2, -bh / 2, 8, bh, 4); ctx.fill();
+      ctx.fillStyle = "#c7d2fe"; roundRect(ctx, -bw / 2, -bh / 2, 8, bh, 4); ctx.fill();
       lines.forEach((ln, i) => { ctx.fillStyle = "#ffffff"; ctx.fillText(ln, 0, (i - (lines.length - 1) / 2) * lh); });
       ctx.restore();
     } else if (cap) {
@@ -819,7 +832,7 @@ footer a { color: inherit; }
           const full = ctx.measureText(ln).width, headW = head ? ctx.measureText(head + " ").width : 0;
           ctx.textAlign = "left";
           ctx.fillStyle = "#ffffff"; if (head) ctx.fillText(head + " ", -full / 2, y);
-          ctx.fillStyle = "#ffd23f"; ctx.fillText(last, -full / 2 + headW, y);
+          ctx.fillStyle = "#c7d2fe"; ctx.fillText(last, -full / 2 + headW, y);
           ctx.textAlign = "center";
         } else { ctx.fillStyle = "#ffffff"; ctx.fillText(ln, 0, y); }
       });
@@ -849,7 +862,7 @@ footer a { color: inherit; }
           const pop = active ? 1 + 0.08 * Math.max(0, 1 - (t - words[g0 + i].s) / 0.15) : 1;
           ctx.save(); ctx.translate(x + ww / 2, 0); ctx.scale(pop, pop);
           ctx.lineWidth = fs * 0.2; ctx.strokeStyle = "#000"; ctx.textAlign = "center"; ctx.strokeText(s, 0, 0);
-          ctx.fillStyle = active ? "#ffd23f" : (g0 + i < cur ? "#ffffff" : "rgba(255,255,255,.85)");
+          ctx.fillStyle = active ? "#c7d2fe" : (g0 + i < cur ? "#ffffff" : "rgba(255,255,255,.85)");
           ctx.fillText(s, 0, 0);
           ctx.restore();
           x += ww + space;
@@ -866,14 +879,14 @@ footer a { color: inherit; }
       const tw = Math.min(W * 0.84, ctx.measureText(label).width);
       const pw = tw + fs * 1.6, ph = fs * 2.1, px = (W - pw) / 2, py = H * 0.80;
       const bob = Math.sin(t * 4) * 3;
-      ctx.fillStyle = "#ff3d8b"; roundRect(ctx, px, py + bob, pw, ph, ph / 2); ctx.fill();
+      ctx.fillStyle = "#818cf8"; roundRect(ctx, px, py + bob, pw, ph, ph / 2); ctx.fill();
       ctx.fillStyle = "#fff"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
       ctx.fillText(label, W / 2, py + ph / 2 + bob, W * 0.84);
     }
 
     // progress bar + watermark
     ctx.fillStyle = "rgba(255,255,255,.18)"; ctx.fillRect(0, H - 10, W, 10);
-    const pg = ctx.createLinearGradient(0, 0, W, 0); pg.addColorStop(0, "#ffd23f"); pg.addColorStop(1, "#ff3d8b");
+    const pg = ctx.createLinearGradient(0, 0, W, 0); pg.addColorStop(0, "#c7d2fe"); pg.addColorStop(1, "#818cf8");
     ctx.fillStyle = pg; ctx.fillRect(0, H - 10, W * Math.min(1, t / len), 10);
     if (!(rt && rt.pro)) {
       ctx.font = "600 " + Math.round(W * 0.026) + "px 'JetBrains Mono', monospace";

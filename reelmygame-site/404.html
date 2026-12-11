@@ -5,29 +5,42 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Page not found · Bagu</title>
 <meta property="og:site_name" content="Bagu">
-<meta name="theme-color" content="#0b0918">
+<meta name="theme-color" content="#0f0f0f">
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
 <link rel="manifest" href="/site.webmanifest">
 <meta name="application-name" content="Bagu">
 <meta name="apple-mobile-web-app-title" content="Bagu">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@700&family=Inter:wght@400;600&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
 <style>
-:root { --bg: #0b0918; --fg: #f4f2ff; --muted: #a9a4d4; --hot: #ff3d8b; --hot-2: #b14dff; --cta: #ffd23f; --cta-ink: #1a1300; color-scheme: dark; }
+:root { --bg: #0f0f0f; --fg: #ededed; --muted: #a3a3a3; --hot: #818cf8; --hot-2: #a5b4fc; --cta: #f5f5f5; --cta-ink: #0f0f0f; color-scheme: dark; }
 * { box-sizing: border-box; }
 html, body { height: 100%; }
 body { margin: 0; background: var(--bg); color: var(--fg); font-family: "Inter", system-ui, sans-serif; display: grid; place-items: center; text-align: center; padding: 24px max(16px, env(safe-area-inset-left, 0px)); overflow: hidden; }
 body::before { content: ""; position: fixed; width: 60vmax; height: 60vmax; border-radius: 50%; background: var(--hot); filter: blur(120px); opacity: .25; top: -30vmax; right: -20vmax; z-index: -1; }
-.code { font-family: "Chakra Petch", "Arial Black", sans-serif; font-size: clamp(6rem, 24vw, 12rem); line-height: .9; background: linear-gradient(100deg, var(--cta), var(--hot) 55%, var(--hot-2)); -webkit-background-clip: text; background-clip: text; color: transparent; animation: glitch 2.4s steps(1) infinite; }
+.code { font-family: "Archivo", system-ui, sans-serif; font-size: clamp(6rem, 24vw, 12rem); line-height: .9; background: linear-gradient(100deg, var(--cta), var(--hot) 55%, var(--hot-2)); -webkit-background-clip: text; background-clip: text; color: transparent; animation: glitch 2.4s steps(1) infinite; }
 @keyframes glitch { 0%, 92%, 100% { transform: none; } 94% { transform: translate(-4px, 2px) skewX(-6deg); } 96% { transform: translate(4px, -2px) skewX(6deg); } }
-h1 { font-family: "Chakra Petch", sans-serif; text-transform: uppercase; font-size: clamp(1.6rem, 5vw, 2.4rem); margin: 12px 0 10px; }
+h1 { font-family: "Archivo", system-ui, sans-serif; text-transform: uppercase; font-size: clamp(1.6rem, 5vw, 2.4rem); margin: 12px 0 10px; }
 p { color: var(--muted); margin: 0 0 28px; font-size: 1.05rem; }
 small { display: block; font-family: "JetBrains Mono", monospace; color: var(--muted); margin-bottom: 26px; letter-spacing: .08em; }
-a { display: inline-block; font-family: "Chakra Petch", sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; padding: 15px 26px; border-radius: 14px; background: var(--cta); color: var(--cta-ink); text-decoration: none; transition: transform .3s; }
+a { display: inline-block; font-family: "Archivo", system-ui, sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; padding: 15px 26px; border-radius: 14px; background: var(--cta); color: var(--cta-ink); text-decoration: none; transition: transform .3s; }
 a:hover { transform: translateY(-3px); }
 a:focus-visible { outline: 3px solid var(--fg); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .code { animation: none; } }
+
+/* ---- Shared Bagu look: neutral dark, one indigo, sentence-case headings ---- */
+h1, h2, h3, h4, .hero h1, summary, .logo, .btn, .mobile-menu a, .card h3, .step h3, .plan h3,
+.bento-card h3, .ss-text h3, .for-card h3, .foot-word, .done-card .big, .grad, .mg-phone .cap,
+.scene .cap, .sv-cap, .capviz b { text-transform: none; letter-spacing: -.02em; }
+h1, h2 { font-variation-settings: "wdth" 112; font-weight: 800; }
+.btn::after { display: none !important; }
+.btn { border-radius: 12px; font-size: 1rem; letter-spacing: 0; font-weight: 600; text-transform: none; }
+.grain { opacity: .025; }
+.aurora i { opacity: .12; }
+.aurora i:nth-child(2) { opacity: .1; }
+.cursor-glow { display: none; }
+.final .btn:not(.ghost) { animation: none; }
 </style>
 <script src="/stats.js" defer></script>
 </head>
