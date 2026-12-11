@@ -29,3 +29,5 @@ body::after { content: ""; position: fixed; inset: -50%; z-index: 9998; pointer-
   animation: bm-grain 1.2s steps(6) infinite; }
 @keyframes bm-grain { 0% { transform: translate(0, 0); } 20% { transform: translate(-3%, 2%); } 40% { transform: translate(2%, -3%); } 60% { transform: translate(-2%, -1%); } 80% { transform: translate(3%, 3%); } 100% { transform: translate(0, 0); } }
 @media (prefers-reduced-motion: reduce) { body::after { animation: none; } .eyebrow::before { animation: none; } }
+
+.cursor-glow { display: none !important; } /* no cursor effects: plain system pointer */

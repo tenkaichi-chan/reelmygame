@@ -94,7 +94,7 @@ body.bn-auth { display: block !important; place-items: normal !important; paddin
 .bn, .bf { justify-self: stretch; } /* pages that centre their children must not shrink the bar */
 body.bn-auth > main { margin: 56px auto 48px; padding: 0 16px; box-sizing: border-box; }
 
-/* ===== Replay look (shared by bagu.in and Bagu Studio): cursor, scroll progress, rec-dot accents ===== */
+/* ===== Replay look (shared by bagu.in and Bagu Studio): scroll progress, rec-dot accents ===== */
 ::selection { background: #ff3b4e; color: #07080d; }
 .bm-progress { position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 1001; transform-origin: 0 50%; transform: scaleX(0);
   background: linear-gradient(90deg, #ff3b4e, #29e6ff); pointer-events: none; }
@@ -105,21 +105,6 @@ body.bn-auth > main { margin: 56px auto 48px; padding: 0 16px; box-sizing: borde
   background: #ff3b4e; box-shadow: 0 0 0 0 rgba(255, 59, 78, .6); animation: bm-rec 1.6s infinite; }
 .bn .bn-cta { padding-left: 26px !important; }
 @keyframes bm-rec { 0% { box-shadow: 0 0 0 0 rgba(255, 59, 78, .55); } 70% { box-shadow: 0 0 0 7px rgba(255, 59, 78, 0); } 100% { box-shadow: 0 0 0 0 rgba(255, 59, 78, 0); } }
-
-.bm-dot, .bm-ring { position: fixed; left: 0; top: 0; z-index: 2147483000; pointer-events: none; border-radius: 50%; opacity: 0; transition: opacity .2s; }
-.bm-dot { width: 8px; height: 8px; margin: -4px 0 0 -4px; background: #ff3b4e; }
-.bm-ring { width: 36px; height: 36px; margin: -18px 0 0 -18px; border: 1.5px solid rgba(238, 241, 248, .55);
-  transition: opacity .2s, width .25s, height .25s, margin .25s, background-color .25s, border-color .25s; display: grid; place-items: center;
-  font: 700 11px/1 "Archivo", system-ui, sans-serif; letter-spacing: .02em; color: #07080d; }
-.bm-on .bm-dot, .bm-on .bm-ring { opacity: 1; }
-.bm-hide .bm-dot, .bm-hide .bm-ring { opacity: 0 !important; }
-.bm-ring.is-link { width: 56px; height: 56px; margin: -28px 0 0 -28px; border-color: #ff3b4e; background: rgba(255, 59, 78, .1); }
-.bm-ring.is-play { width: 74px; height: 74px; margin: -37px 0 0 -37px; border-color: #ff3b4e; background: #ff3b4e; }
-.bm-ring.is-play::after { content: "Play"; }
-.bm-ring.is-down { width: 26px; height: 26px; margin: -13px 0 0 -13px; }
-/* keep the real cursor for text and inputs; hide it elsewhere only while the custom one is showing */
-.bm-cursor.bm-on body, .bm-cursor.bm-on a, .bm-cursor.bm-on button { cursor: none; }
-.bm-cursor.bm-on input, .bm-cursor.bm-on textarea, .bm-cursor.bm-on select, .bm-cursor.bm-on [contenteditable] { cursor: auto; }
 
 .bm-rv { opacity: 0; transform: translateY(18px); }
 .bm-in { opacity: 1; transform: none; transition: opacity .7s cubic-bezier(.2, .8, .2, 1), transform .7s cubic-bezier(.2, .8, .2, 1); }
