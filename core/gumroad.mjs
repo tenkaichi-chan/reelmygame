@@ -8,9 +8,9 @@
 // Gumroad can't charge a saved card on its own, so top-ups are a one-click purchase plus pasting the top-up key.
 import { logEvent } from "./notify.mjs";
 
-// Clips per calendar month by billing period: $9.99/month -> 20, $19.99/3 months -> 40, $49.99/year -> unlimited.
-// Usage is still counted for every plan (useful for spotting shared keys).
-const QUOTA = { monthly: 20, quarterly: 40, yearly: Infinity };
+// One Bagu plan (Gumroad "Bagu: Clips + Studio", tiers Starter/Pro/Agency) unlocks Clips and Studio.
+// Clips per calendar month by tier: Starter 30, Pro and Agency unlimited. Usage is still counted for every plan (spots shared keys).
+const QUOTA = { starter: 30, pro: Infinity, agency: Infinity };
 const BOOST_CLIPS = 10, MAX_BOOSTS = 5;
 const json = (body, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
@@ -36,8 +36,8 @@ function active(p) {
   if (p.subscription_ended_at) return false;
   return true;
 }
-const recurrence = (p) => { const r = String(p.recurrence || "").toLowerCase(); return r in QUOTA ? r : "monthly"; };
-const PLAN_NAME = { monthly: "Pro monthly", quarterly: "Pro quarterly", yearly: "Pro yearly" };
+export const tierOf = (p) => ["agency", "pro", "starter"].find((t) => new RegExp(`\\b${t}\\b`, "i").test(p.variants || "")) || null;
+const planName = (tier, p) => tier[0].toUpperCase() + tier.slice(1) + (/year/i.test(p.recurrence || "") ? " yearly" : " monthly");
 
 // Clip counts live in D1 (env.DB, tables from migrations/0005_gumroad_usage.sql): its reads are always current,
 // unlike KV, which can serve a value up to ~60 s old (a reload right after a top-up showed the old count).
@@ -71,13 +71,14 @@ export async function handleGumroadLicense(req, env, legacy) {
     if (!v) return json({ ok: false, error: "We couldn't find that key. Check it and try again." });
     const p = v.purchase || {};
     if (!active(p)) return json({ ok: false, status: "expired", error: "This Pro membership has ended. Renew it on Gumroad to unlock Pro again." });
-    const plan = recurrence(p);
+    const plan = tierOf(p);
+    if (!plan) return json({ ok: false, status: "expired", error: "This key isn't for a Bagu plan. Copy the key from your Bagu receipt." });
     const per = period();
     let { used, boosts } = await usageRow(db, legacy, key, per);
     const info = () => {
       const unlimited = QUOTA[plan] === Infinity;
       const quota = unlimited ? null : QUOTA[plan] + boosts * BOOST_CLIPS;
-      return { plan: PLAN_NAME[plan], status: p.subscription_cancelled_at ? "cancelled" : "active",
+      return { plan: planName(plan, p), status: p.subscription_cancelled_at ? "cancelled" : "active",
         cancelsAtEnd: !!p.subscription_cancelled_at, quota, used, remaining: unlimited ? null : Math.max(0, quota - used), unlimited, boosts, boosted: false,
         boostClips: BOOST_CLIPS, boostPrice: "$2.99", maxBoosts: 0, manualBoosts: MAX_BOOSTS, topupUrl: unlimited ? null : (env.GUMROAD_TOPUP_URL || null), resets: nextReset() };
     };
