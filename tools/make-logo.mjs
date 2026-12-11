@@ -19,9 +19,9 @@ const tile = svg(512, 512, `<rect width="512" height="512" rx="112" fill="${BG}"
 const lockup = svg(512, 600, `${bars()}${word(256, 580, 78)}`);
 const appIcon = (rounded) => svg(512, 512, `<rect width="512" height="512"${rounded ? ' rx="112"' : ""} fill="${BG}"/>${bars("translate(120 64) scale(.531)")}${word(256, 420, 62)}`);
 const og = svg(1200, 630, `<rect width="1200" height="630" fill="${BG}"/>${bars("translate(110 165) scale(.586)")}
-  <text x="470" y="270" font-family="Segoe UI, Arial, sans-serif" font-weight="800" font-size="92" fill="${FG}">Your gameplay,</text>
-  <text x="470" y="370" font-family="Segoe UI, Arial, sans-serif" font-weight="800" font-size="92" fill="${RED}">posted.</text>
-  <text x="470" y="440" font-family="Segoe UI, Arial, sans-serif" font-size="34" fill="${MUTED}">Long recordings in, vertical Shorts out.</text>
+  <text x="470" y="270" font-family="Segoe UI, Arial, sans-serif" font-weight="800" font-size="92" fill="${FG}">Your channel,</text>
+  <text x="470" y="370" font-family="Segoe UI, Arial, sans-serif" font-weight="800" font-size="92" fill="${RED}">read.</text>
+  <text x="470" y="440" font-family="Segoe UI, Arial, sans-serif" font-size="34" fill="${MUTED}">Analytics for YouTube, Instagram and Twitch.</text>
   ${word(170, 520, 44)}`);
 
 writeFileSync(OUT + "logo-mark.svg", mark);

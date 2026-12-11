@@ -31,3 +31,6 @@ body::after { content: ""; position: fixed; inset: -50%; z-index: 9998; pointer-
 @media (prefers-reduced-motion: reduce) { body::after { animation: none; } .eyebrow::before { animation: none; } }
 
 .cursor-glow { display: none !important; } /* no cursor effects: plain system pointer */
+
+/* analytics-first hero: dashboard instead of phones */
+.hero-shot{perspective:1200px}.hero-shot .phone-tilt{position:relative;inset:auto;height:auto;transition:transform .2s ease-out}.hero-shot img{display:block;width:100%;height:auto;border-radius:18px;box-shadow:inset 0 0 0 1px var(--line),0 40px 90px -30px color-mix(in srgb,var(--hot) 55%,transparent)}
