@@ -32,4 +32,19 @@
     }
   }
 
+  // ---- desktop: buttons lean toward the mouse (max 6px; styles.css already eases transform and presses on :active).
+  // The homepage's .magnetic buttons and .tilt cards have their own effects, so they are left alone. ----
+  if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    let lean = null;
+    addEventListener("pointermove", (e) => {
+      const btn = e.target.closest && e.target.closest(".btn:not(.magnetic)");
+      if (lean && lean !== btn) lean.style.transform = "";
+      lean = btn;
+      if (btn) {
+        const r = btn.getBoundingClientRect();
+        btn.style.transform = `translate(${((e.clientX - r.left) / r.width * 2 - 1) * 6}px, ${((e.clientY - r.top) / r.height * 2 - 1) * 4}px)`;
+      }
+    }, { passive: true });
+  }
+
 })();

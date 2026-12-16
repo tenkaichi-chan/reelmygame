@@ -1405,7 +1405,9 @@ h1, h2 { font-variation-settings: "wdth" 112; font-weight: 800; }
     rec.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
     const stopped = new Promise(res => { rec.onstop = res; });
     rec.start(500);
-    await v.play();
+    // iPhones refuse to play a video with sound outside a tap (NotAllowedError); make the clip without game sound instead of failing.
+    try { await v.play(); }
+    catch (e) { if (!e || e.name !== "NotAllowedError") throw e; v.muted = true; await v.play(); }
 
     await new Promise(resolve => {
       let done = false;

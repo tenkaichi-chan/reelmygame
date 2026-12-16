@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How to track your YouTube competitors · Bagu</title>
+<meta name="description" content="Keep an eye on channels in your niche: what they upload, how often, and which videos take off. A free manual method, plus how to automate it with Bagu Studio.">
+<link rel="canonical" href="https://bagu.in/guides/track-youtube-competitors">
+<meta property="og:site_name" content="Bagu">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to track your YouTube competitors · Bagu">
+<meta property="og:description" content="Keep an eye on channels in your niche: what they upload, how often, and which videos take off. A free manual method, plus how to automate it with Bagu Studio.">
+<meta property="og:url" content="https://bagu.in/guides/track-youtube-competitors">
+<meta property="og:image" content="https://bagu.in/og.png?v=4">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#07080d">
+<link rel="icon" href="/favicon.ico?v=4" sizes="48x48">
+<link rel="icon" href="/favicon.svg?v=4" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+<style>
+:root { --bg: #07080d; --fg: #eef1f8; --muted: #939cb2; --line: #262c3d; --hot: #29e6ff; --cta: #ff3b4e; --cta-ink: #07080d; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.7 "Inter", system-ui, sans-serif; padding: max(32px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) 64px max(16px, env(safe-area-inset-left, 0px)); }
+main { max-width: 720px; margin: 0 auto; }
+a { color: var(--cta); }
+.back { display: inline-block; margin-bottom: 28px; text-decoration: none; font-weight: 600; }
+.crumbs { font-size: .9rem; color: var(--muted); margin-bottom: 20px; }
+.crumbs a { text-decoration: none; }
+h1 { font-family: "Archivo", system-ui, sans-serif; text-transform: uppercase; font-size: clamp(1.8rem, 5.5vw, 2.6rem); line-height: 1.1; margin: 0 0 12px; }
+h2 { font-family: "Archivo", system-ui, sans-serif; text-transform: uppercase; font-size: 1.25rem; margin: 36px 0 8px; padding-top: 20px; border-top: 1px solid var(--line); }
+h3 { font-size: 1.05rem; margin: 22px 0 4px; }
+p, li { color: var(--muted); }
+b { color: var(--fg); }
+.lead { font-size: 1.1rem; color: var(--fg); }
+.date { font-size: .9rem; }
+ol.steps { padding-left: 1.3em; }
+ol.steps li { margin-bottom: 14px; }
+ol.steps li::marker { color: var(--cta); font-weight: 600; }
+.cta { margin: 36px 0; padding: 22px; border-radius: 18px; box-shadow: inset 0 0 0 1px var(--line); background: #0a0c12; }
+.cta p { margin: 0 0 14px; color: var(--fg); }
+.btn { display: inline-block; padding: 12px 22px; border-radius: 12px; background: var(--cta); color: var(--cta-ink); font-weight: 600; text-decoration: none; }
+.more a { display: block; margin: 6px 0; }
+footer { max-width: 720px; margin: 48px auto 0; padding-top: 20px; border-top: 1px solid var(--line); font-size: .9rem; color: var(--muted); }
+footer a { margin-right: 14px; }
+.topbar { max-width: 720px; margin: -12px auto 28px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.topbar .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--fg); text-decoration: none; font-family: "Archivo", system-ui, sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: .02em; }
+.topbar .brand img { width: 26px; height: 26px; }
+.topbar .btn { padding: 9px 16px; font-size: .92rem; }
+.guide-list { display: grid; gap: 14px; margin-top: 28px; }
+.guide-list a { display: block; padding: 18px 20px; border-radius: 16px; background: #0a0c12; box-shadow: inset 0 0 0 1px var(--line); text-decoration: none; }
+.guide-list a:hover, .guide-list a:focus-visible { box-shadow: inset 0 0 0 1px var(--cta); }
+.guide-list h2 { margin: 0 0 6px; padding: 0; border: 0; font-size: 1.05rem; color: var(--cta); line-height: 1.3; }
+.guide-list p { margin: 0; font-size: .95rem; }
+
+/* ---- Shared Bagu look: neutral dark, one indigo, sentence-case headings ---- */
+h1, h2, h3, h4, .hero h1, summary, .logo, .btn, .mobile-menu a, .card h3, .step h3, .plan h3,
+.bento-card h3, .ss-text h3, .for-card h3, .foot-word, .done-card .big, .grad, .mg-phone .cap,
+.scene .cap, .sv-cap, .capviz b { text-transform: none; letter-spacing: -.02em; }
+h1, h2 { font-variation-settings: "wdth" 112; font-weight: 800; }
+.btn::after { display: none !important; }
+.btn { border-radius: 12px; font-size: 1rem; letter-spacing: 0; font-weight: 600; text-transform: none; }
+.grain { opacity: .025; }
+.aurora i { opacity: .12; }
+.aurora i:nth-child(2) { opacity: .1; }
+.cursor-glow { display: none; }
+.final .btn:not(.ghost) { animation: none; }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"How to track your YouTube competitors","description":"Keep an eye on channels in your niche: what they upload, how often, and which videos take off. A free manual method, plus how to automate it with Bagu Studio.","url":"https://bagu.in/guides/track-youtube-competitors","image":"https://bagu.in/og.png?v=4","datePublished":"2026-12-15","dateModified":"2026-12-15","author":{"@type":"Organization","@id":"https://bagu.in/#org","name":"Bagu","url":"https://bagu.in/"},"publisher":{"@type":"Organization","@id":"https://bagu.in/#org","name":"Bagu","url":"https://bagu.in/"},"mainEntityOfPage":"https://bagu.in/guides/track-youtube-competitors"},{"@type":"HowTo","name":"How to track your YouTube competitors","description":"Keep an eye on channels in your niche: what they upload, how often, and which videos take off. A free manual method, plus how to automate it with Bagu Studio.","step":[{"@type":"HowToStep","position":1,"name":"Pick 3 to 5 channels","text":"Choose channels a little bigger than yours in the same niche. Giant channels grow for reasons you can't copy; channels near your size are the useful ones to learn from."},{"@type":"HowToStep","position":2,"name":"Note every new upload","text":"For each upload write down the date, title, topic and length. A simple spreadsheet is enough to start."},{"@type":"HowToStep","position":3,"name":"Check views after a few days","text":"Compare each new video with that channel's usual views. A video doing two or three times better than normal is a topic worth looking at."},{"@type":"HowToStep","position":4,"name":"Look for patterns","text":"After a few weeks you'll see which topics, title styles and lengths work in your niche, and how often your rivals post."},{"@type":"HowToStep","position":5,"name":"Automate it with Bagu Studio","text":"Bagu Studio tracks every upload from the channels you choose and sends a weekly report of what's working, so you don't have to keep the spreadsheet yourself. Competitor tracking starts on the Starter plan (3 competitors)."}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is tracking competitors allowed?","acceptedAnswer":{"@type":"Answer","text":"Yes. You're only looking at public information: their uploads, titles and public view counts."}},{"@type":"Question","name":"Can I see a competitor's watch time or revenue?","acceptedAnswer":{"@type":"Answer","text":"No. Only the channel owner can see private numbers like watch time and revenue. Public data is uploads, titles and view counts."}},{"@type":"Question","name":"How many competitors can Bagu track?","acceptedAnswer":{"@type":"Answer","text":"3 on Starter ($12.99 a month), 10 on Pro and 30 on Agency. The free plan covers your own channel only."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Bagu","item":"https://bagu.in/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://bagu.in/guides/"},{"@type":"ListItem","position":3,"name":"Track YouTube competitors","item":"https://bagu.in/guides/track-youtube-competitors"}]}]}</script>
+<script src="/stats.js" defer></script>
+<link rel="stylesheet" href="/site-chrome.css?v=4">
+</head>
+<body class="bn-page">
+<header class="bn">
+  <div class="bn-in">
+    <a class="bn-logo" href="/" aria-label="Bagu home"><img src="/logo-mark.svg?v=4" alt="" width="26" height="26"><span>Bagu</span></a>
+    <nav class="bn-products" aria-label="Products"><a href="/" aria-current="page">Clips</a><a href="/studio">Studio</a></nav>
+    <nav class="bn-links" aria-label="Main"><a href="/#pricing">Pricing</a><a href="/guides/">Guides</a><a href="/login" data-acct>Log in</a><a class="bn-cta" href="/try">Try it free</a></nav>
+    <details class="bn-menu"><summary aria-label="Menu"><i></i><i></i><i></i></summary>
+      <div class="bn-sheet"><a href="/">Bagu Clips</a><a href="/studio">Bagu Studio</a><a href="/#pricing">Pricing</a><a href="/guides/">Guides</a><a href="/login" data-acct>Log in</a><a class="bn-cta" href="/try">Try it free</a></div>
+    </details>
+  </div>
+</header>
+<main>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Bagu</a> › <a href="/guides/">Guides</a> › Track YouTube competitors</nav>
+  <h1>How to track your YouTube competitors</h1>
+  <p class="date">Updated 15 December 2026</p>
+  <p class="lead">Channels in your niche are running experiments for you every week. Watching what they upload, and which uploads take off, shows you what your audience wants before you spend days making a video.</p>
+
+  <h2>Step by step</h2>
+  <ol class="steps">
+    <li><b>Pick 3 to 5 channels.</b> Choose channels a little bigger than yours in the same niche. Giant channels grow for reasons you can't copy; channels near your size are the useful ones to learn from.</li>
+    <li><b>Note every new upload.</b> For each upload write down the date, title, topic and length. A simple spreadsheet is enough to start.</li>
+    <li><b>Check views after a few days.</b> Compare each new video with that channel's usual views. A video doing two or three times better than normal is a topic worth looking at.</li>
+    <li><b>Look for patterns.</b> After a few weeks you'll see which topics, title styles and lengths work in your niche, and how often your rivals post.</li>
+    <li><b>Automate it with Bagu Studio.</b> Bagu Studio tracks every upload from the channels you choose and sends a weekly report of what's working, so you don't have to keep the spreadsheet yourself. Competitor tracking starts on the Starter plan (3 competitors).</li>
+  </ol>
+
+  <div class="cta">
+    <p>Start with the free plan to see your own channel, and add competitor tracking when you need it.</p>
+    <a class="btn" href="/studio/signup?utm_source=guide&amp;utm_medium=track-youtube-competitors">Start free →</a>
+  </div>
+
+  <h2>Tips</h2>
+  <ul>
+    <li><b>Copy the idea, not the video.</b> Make your own take on a topic that works. Re-uploading or copying someone's video breaks YouTube's rules.</li>
+    <li><b>Track titles and thumbnails too.</b> The same topic can flop or fly depending on how it's packaged.</li>
+    <li><b>Review once a week.</b> A weekly check is enough to catch trends without getting distracted.</li>
+  </ul>
+
+  <h2>Questions</h2>
+  <h3>Is tracking competitors allowed?</h3>
+  <p>Yes. You're only looking at public information: their uploads, titles and public view counts.</p>
+  <h3>Can I see a competitor's watch time or revenue?</h3>
+  <p>No. Only the channel owner can see private numbers like watch time and revenue. Public data is uploads, titles and view counts.</p>
+  <h3>How many competitors can Bagu track?</h3>
+  <p>3 on Starter ($12.99 a month), 10 on Pro and 30 on Agency. The free plan covers your own channel only.</p>
+
+  <h2>More guides</h2>
+  <p class="more">
+    <a href="/guides/free-youtube-analytics">Free YouTube analytics: your views, watch time and subscribers in one place</a>
+    <a href="/guides/why-did-my-youtube-video-flop">Why did my YouTube video flop? How to find out in 5 minutes</a>
+    <a href="/guides/">All guides</a>
+  </p>
+</main>
+<footer class="bf">
+  <div class="bf-in">
+    <div class="bf-grid">
+      <div class="bf-brand"><a class="bn-logo" href="/" aria-label="Bagu home"><img src="/logo-mark.svg?v=4" alt="" width="26" height="26"><span>Bagu</span></a>
+        <p>Best Action Gameplay, Uploaded. Bagu Clips turns gameplay into Shorts and TikToks. Bagu Studio runs the rest of your YouTube channel.</p></div>
+      <nav aria-label="Products"><b>Products</b><a href="/try">Bagu Clips</a><a href="/studio">Bagu Studio</a><a href="/#pricing">Clips pricing</a><a href="/studio/pricing">Studio pricing</a></nav>
+      <nav aria-label="Guides"><b>Guides</b><a href="/guides/gameplay-to-youtube-shorts">Gameplay to Shorts</a><a href="/guides/stream-vod-to-shorts">Stream VOD to Shorts</a><a href="/guides/horizontal-gameplay-to-vertical-video">Horizontal to vertical</a><a href="/guides/make-gameplay-clips-without-uploading">Clips without uploading</a><a href="/guides/">All guides</a></nav>
+      <nav aria-label="Account"><b>Account</b><a href="/login">Log in</a><a href="/studio/forgot-password">Reset password</a></nav>
+      <nav aria-label="Help"><b>Help</b><a href="mailto:sehbag11@gmail.com">Contact us</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/refunds">Refunds</a><a href="/studio/terms">Studio terms</a><a href="/studio/privacy">Studio privacy</a></nav>
+    </div>
+    <div class="bf-word" aria-hidden="true">BAGU</div>
+    <div class="bf-base"><span>© 2026 Bagu</span><span>YouTube is a trademark of Google LLC. Bagu is not affiliated with or endorsed by YouTube or Google.</span></div>
+  </div>
+</footer>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "bee69d7075a047c7b3cee9149efa8fa6"}'></script>
+<script src="/motion.js?v=2" defer></script>
+</body>
+</html>
