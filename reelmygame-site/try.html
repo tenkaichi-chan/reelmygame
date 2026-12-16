@@ -233,13 +233,53 @@ h1, h2 { font-variation-settings: "wdth" 112; font-weight: 800; }
 .aurora i:nth-child(2) { opacity: .1; }
 .cursor-glow { display: none; }
 .final .btn:not(.ghost) { animation: none; }
+
+/* ---- Studio look: same palette, cards, buttons and headings as bagu.in/studio (src/app/globals.css there); delete this block to undo ---- */
+:root { --bg: #0f0f0f; --bg-2: #141414; --panel: #1a1a1a; --surface-2: #262626; --line: #303030; --fg: #ededed; --muted: #a3a3a3;
+  --hot: #818cf8; --hot-2: #a5b4fc; --cta: #f5f5f5; --cta-ink: #0f0f0f; --ok: #3ccf6a; --bad: #ff6b6b; }
+:focus-visible { outline: 2px solid var(--hot); outline-offset: 2px; }
+header.intro { padding-block: 32px 22px; gap: 8px; }
+header.intro h1 { font-size: clamp(1.6rem, 3vw, 2.1rem); font-variation-settings: "wdth" 125; font-weight: 800; letter-spacing: -.015em; line-height: 1.02; }
+header.intro p { font-size: .92rem; }
+.grad { background: none; color: var(--hot); }
+.badges span { font-family: var(--f-body); font-size: .72rem; background: var(--panel); }
+.badges span::before { box-shadow: none; }
+.panel { background: var(--panel); box-shadow: inset 0 0 0 1px var(--line), 0 18px 40px rgb(0 0 0 / .55); border-radius: 24px; }
+.step-h { margin-bottom: 16px; }
+.step-h h2 { font-size: 1rem; font-weight: 600; font-variation-settings: normal; letter-spacing: 0; }
+.step-h .n { width: 26px; height: 26px; border-radius: 8px; font-size: .8rem; background: var(--surface-2); color: var(--fg); box-shadow: inset 0 0 0 1px var(--line); }
+.step-h .aside, .prog-label, .heat-legend, .moment .top, .result small, .moment .subs-hint { font-family: var(--f-body); }
+.settings label { font-family: var(--f-body); text-transform: none; letter-spacing: 0; font-size: .75rem; font-weight: 500; }
+.btn { font-size: .875rem; padding: 10px 16px; border-radius: 10px; background: var(--cta); color: var(--cta-ink); box-shadow: 0 10px 24px rgb(0 0 0 / .5); transition: background-color .15s, transform .25s var(--ease); }
+.btn:hover { transform: none; background: color-mix(in srgb, var(--cta) 88%, black); box-shadow: 0 10px 24px rgb(0 0 0 / .5); }
+.btn.ghost { background: var(--surface-2); color: var(--fg); box-shadow: inset 0 0 0 1px var(--line); }
+.btn.ghost:hover { background: var(--surface-2); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--muted) 50%, transparent); }
+.btn.sm { padding: 7px 12px; font-size: .78rem; border-radius: 10px; }
+select, input[type="text"] { background: var(--surface-2); border-radius: 10px; font-size: .875rem; }
+select:focus, input[type="text"]:focus, .moment textarea:focus { box-shadow: inset 0 0 0 2px var(--hot); }
+.drop { background: var(--bg-2); }
+.drop:hover, .drop.over { background: color-mix(in srgb, var(--hot) 7%, transparent); }
+.drop:hover::before, .drop.over::before { background: repeating-linear-gradient(90deg, var(--hot) 0 10px, transparent 10px 18px); }
+.drop .big-ico { background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); animation: none; }
+.drop .big-ico path { stroke: var(--hot); }
+.drop strong { font-size: clamp(1.1rem, 2.4vw, 1.35rem); font-weight: 700; }
+.toggle, .moment { background: var(--bg-2); }
+.toggle em { background: var(--hot); }
+.prog-fill, .result .rendering .bar i { background: var(--hot); box-shadow: none; }
+.moment .score, .probar.is-pro .plan-chip { background: var(--hot); color: var(--cta-ink); box-shadow: none; }
+.probar.is-pro { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--hot) 55%, var(--line)), 0 18px 40px rgb(0 0 0 / .55); }
+.keybox { box-shadow: inset 0 0 0 1px var(--hot); }
+.result b { font-size: .9rem; }
+.pro-nudge { color: var(--hot); }
+.msg.err { color: var(--bad); }
+.spark { background: var(--hot); }
+body .bm-progress { background: var(--hot); box-shadow: none; }
+.upsell h3 { font-size: 1rem; font-weight: 600; }
 </style>
 <script src="/stats.js" defer></script>
 <link rel="stylesheet" href="/site-chrome.css?v=4">
 </head>
 <body>
-<div class="page-aurora" data-aurora data-height=".34" aria-hidden="true"></div>
-<div class="aurora" aria-hidden="true"><i></i><i></i></div>
 
 <header class="bn bn-keep">
   <div class="bn-in">
@@ -638,7 +678,7 @@ h1, h2 { font-variation-settings: "wdth" 112; font-weight: 800; }
     const css = getComputedStyle(document.documentElement);
     const hot = css.getPropertyValue("--hot").trim(), cta = css.getPropertyValue("--cta").trim();
     state.moments.forEach(m => {
-      ctx.fillStyle = "rgba(255,210,63,.13)";
+      ctx.fillStyle = "rgba(129,140,248,.14)";
       ctx.fillRect(m.start / state.dur * w, 0, m.len / state.dur * w, h);
     });
     const grad = ctx.createLinearGradient(0, h, 0, 0);
