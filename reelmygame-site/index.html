@@ -21,7 +21,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://bagu.in/">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://bagu.in/#website","name":"Bagu","url":"https://bagu.in/","publisher":{"@id":"https://bagu.in/#org"}},{"@type":"Organization","@id":"https://bagu.in/#org","name":"Bagu","url":"https://bagu.in/","logo":{"@type":"ImageObject","url":"https://bagu.in/icon-512.png","width":512,"height":512}},{"@type":"WebApplication","name":"Bagu","url":"https://bagu.in/try","applicationCategory":"MultimediaApplication","operatingSystem":"Any (runs in the browser)","description":"Channel analytics for YouTube, Instagram and Twitch creators, with competitor tracking, reports and AI video ideas. Also turns gameplay recordings into vertical clips.","offers":[{"@type":"Offer","name":"Free","price":"0","priceCurrency":"USD","description":"5 clips a month with a small watermark, plus Studio Free"},{"@type":"Offer","name":"Starter","price":"12.99","priceCurrency":"USD","description":"30 clips a month, no watermark, plus Bagu Studio Starter"},{"@type":"Offer","name":"Pro","price":"24.99","priceCurrency":"USD","description":"Unlimited clips plus Bagu Studio Pro"},{"@type":"Offer","name":"Agency","price":"59.99","priceCurrency":"USD","description":"Unlimited clips plus Bagu Studio Agency"}]},{"@type":"HowTo","name":"How to turn a gameplay recording into vertical Shorts with Bagu","step":[{"@type":"HowToStep","position":1,"name":"Drop in your gameplay","text":"A playtest, a stream VOD or a screen capture. MP4, MOV or WebM. It stays on your computer the whole time."},{"@type":"HowToStep","position":2,"name":"It finds the best moments","text":"Every second gets a hype score from how loud it is and how much is happening on screen. The spikes win."},{"@type":"HowToStep","position":3,"name":"Download vertical clips","text":"9:16 clips with a hook caption (plus optional speech subtitles), sized for Shorts, TikTok and Reels. Post them as-is."}]},{"@type":"VideoObject","name":"Bagu demo: gameplay recording to vertical clips","description":"Screen recording of Bagu: a gameplay file is dropped in, the best moments are found, and three vertical clips are made.","thumbnailUrl":"https://bagu.in/examples/demo.jpg","contentUrl":"https://bagu.in/examples/demo.mp4?v=3","uploadDate":"2026-11-27"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What kind of footage works best?","acceptedAnswer":{"@type":"Answer","text":"Any screen recording of your game: playtests, stream VODs or a session you capture yourself. Longer recordings give us more moments to pick from. We recommend at least 10 minutes of real play."}},{"@type":"Question","name":"Do I need any video editing skills?","acceptedAnswer":{"@type":"Answer","text":"No. You drop in a recording, pick how many clips you want and a caption style, and download finished vertical videos. You can tweak titles and trims if you want to, but you don't have to."}},{"@type":"Question","name":"Can I post the clips on YouTube Shorts and TikTok?","acceptedAnswer":{"@type":"Answer","text":"Yes. Clips export at 9:16 with captions burned in and stay under 60 seconds, so they fit both platforms. You own the footage you use and the clips we make from it."}},{"@type":"Question","name":"How do the plans work, and can I cancel?","acceptedAnswer":{"@type":"Answer","text":"One plan covers both Bagu Clips and Bagu Studio. Starter is $12.99 a month (30 clips a month plus Studio Starter), Pro is $24.99 (unlimited clips plus Studio Pro) and Agency is $59.99 (unlimited clips plus Studio Agency); yearly billing costs less. Checkout is handled by Gumroad. Paste the licence key from your receipt in the Clips tool and in Studio. Cancel anytime on Gumroad."}},{"@type":"Question","name":"What does Bagu stand for?","acceptedAnswer":{"@type":"Answer","text":"Best Action Gameplay, Uploaded. That's the whole job: find the best action in your recording and get it ready to upload."}},{"@type":"Question","name":"Which games does it work with?","acceptedAnswer":{"@type":"Answer","text":"Any game you can record on your computer. Bagu works on the video file itself, so it doesn't need access to your game or account."}}]}]}</script>
-<meta name="theme-color" content="#07080d">
+<meta name="theme-color" content="#0f0f0f">
 <link rel="icon" href="/favicon.ico?v=4" sizes="48x48">
 <link rel="icon" href="/favicon.svg?v=4" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4">
@@ -36,6 +36,24 @@
 <link rel="stylesheet" href="/styles.css?v=6">
 <script src="/stats.js" defer></script>
 <link rel="stylesheet" href="/site-chrome.css?v=4">
+<style>
+/* ---- Studio look: same palette, buttons and type as bagu.in/studio (src/app/globals.css there); delete this block to undo ---- */
+:root { --bg: #0f0f0f; --bg-2: #141414; --panel: #1a1a1a; --line: #303030; --fg: #ededed; --muted: #a3a3a3;
+  --hot: #818cf8; --hot-2: #a5b4fc; --cta: #f5f5f5; --cta-ink: #0f0f0f; --f-mono: var(--f-body); }
+body::after, .grain { display: none !important; } /* no film grain */
+.grad { background: linear-gradient(90deg, #818cf8, color-mix(in srgb, #818cf8 45%, #22d3ee)); -webkit-background-clip: text; background-clip: text; color: transparent; animation: none; }
+.eyebrow { letter-spacing: .04em; text-transform: none; font-weight: 600; }
+.eyebrow::before { background: var(--hot); box-shadow: none; animation: none; }
+.trust span::before { color: var(--hot); }
+.btn { box-shadow: 0 10px 24px rgb(0 0 0 / .5); }
+.btn:hover { box-shadow: 0 10px 30px color-mix(in srgb, var(--hot) 55%, transparent); }
+.btn.ghost { background: #262626; color: var(--fg); }
+.btn.ghost:hover { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--muted) 50%, transparent); }
+.bento-card:hover, .plan:hover { border-color: color-mix(in srgb, var(--hot) 55%, transparent); }
+.stat .n { background: none; color: var(--fg); }
+.scroll-bar, body .bm-progress { background: var(--hot); box-shadow: none; }
+.marquee span { text-transform: none; font-style: normal; }
+</style>
 </head>
 <body>
 <a class="skip" href="/try">Skip to the free tool</a>
@@ -57,7 +75,7 @@
 <div class="sticky-cta" id="stickyCta"><a class="btn" href="/studio/signup">Start free <span class="arr">→</span></a></div>
 
 <header class="hero" id="top">
-  <div class="hero-aurora" id="heroAurora" aria-hidden="true"></div>
+  <div class="hero-aurora" id="heroAurora" data-stops="#312e81,#6366f1,#818cf8" aria-hidden="true"></div>
   <div class="wrap">
     <div>
       <a class="pill fade-up" style="--d:.05s" href="/studio/signup"><b>FREE</b><span class="shiny">Connect a channel in a minute, read-only</span> <span aria-hidden="true">→</span></a>
@@ -396,7 +414,7 @@
 
 <section class="final">
   <div class="wrap reveal-scale final-card">
-    <div class="final-aurora" data-aurora data-height=".62" data-stops="#c4f8ff,#29e6ff,#12b8d4" aria-hidden="true"></div>
+    <div class="final-aurora" data-aurora data-height=".62" data-stops="#c7d2fe,#818cf8,#4f46e5" aria-hidden="true"></div>
     <span class="final-badge"><span class="dot"></span>Free plan · read-only access</span>
     <h2>Stop guessing.<br><span class="grad">Start growing.</span></h2>
     <p>Connect your channel free and see what is working in a minute. Upgrade when you want more.</p>
