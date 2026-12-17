@@ -74,6 +74,14 @@ body::after, .grain { display: none !important; } /* no film grain */
 </header>
 <div class="sticky-cta" id="stickyCta"><a class="btn" href="/try">Try free, no account <span class="arr">→</span></a></div>
 
+<style>
+.hero > .wrap:first-of-type, .hero-aurora + .wrap { display: block; text-align: center; }
+.hero .lede { margin-left: auto; margin-right: auto; }
+.hero .ctas, .hero .trust, .hero .pill { justify-content: center; }
+.hero-clip { margin: 18px auto 20px; width: clamp(135px, min(36vw, 23vh), 230px); }
+.hero-clip video { display: block; width: 100%; aspect-ratio: 9 / 16; border-radius: 18px; box-shadow: inset 0 0 0 1px var(--line), 0 30px 70px -30px color-mix(in srgb, var(--hot) 55%, transparent); }
+.hero-clip figcaption { margin-top: 8px; font-size: .85rem; color: var(--muted); }
+</style>
 <header class="hero" id="top">
   <div class="hero-aurora" id="heroAurora" data-stops="#312e81,#6366f1,#818cf8" aria-hidden="true"></div>
   <div class="wrap">
@@ -83,16 +91,13 @@ body::after, .grain { display: none !important; } /* no film grain */
         <span class="ln"><span style="--d:.15s">Gameplay in.</span></span>
         <span class="ln"><span class="grad" style="--d:.3s">Shorts out.</span></span>
       </h1>
-      <p class="site-url fade-up" style="--d:.55s">bagu.in</p>
-      <p class="lede fade-up" style="--d:.7s">Drop in a gameplay recording and get <b>captioned vertical clips</b> for Shorts, TikTok and Reels. Made in your browser, so your video is never uploaded.</p>
+      <figure class="hero-clip"><video autoplay muted loop playsinline preload="metadata" width="360" height="640" poster="/examples/hero-clip.jpg" aria-label="A vertical Short made by Bagu Clips from GUY CLASH gameplay"><source src="/examples/hero-clip.mp4" type="video/mp4"></video><figcaption>Made with Bagu Clips</figcaption></figure>
       <div class="ctas fade-up" style="--d:.85s">
         <a class="btn magnetic" href="/try">Try free, no account <span class="arr">→</span></a>
         <a class="btn ghost magnetic" href="#examples">See real clips</a>
       </div>
+      <p class="lede fade-up" style="--d:.7s">Drop in a gameplay recording and get <b>captioned vertical clips</b> for Shorts, TikTok and Reels. Made in your browser, so your video is never uploaded.</p>
       <div class="trust fade-up" style="--d:1s"><span>First clip needs no account</span><span>5 a month with a free account</span><span>No upload</span></div>
-    </div>
-    <div class="phone-stage hero-shot" style="height:auto">
-      <div class="phone-tilt" id="tilt"><video class="ex-v hero-entrance" style="--d:.5s;display:block;width:min(100%,270px);aspect-ratio:9/16;object-fit:cover;margin:0 auto;border-radius:22px;box-shadow:inset 0 0 0 1px var(--line),0 40px 90px -30px color-mix(in srgb,var(--hot) 55%,transparent)" muted loop playsinline preload="none" poster="/examples/clip-1.jpg" aria-label="Example clip made by Bagu"><source src="/examples/clip-1.mp4" type="video/mp4"></video></div>
     </div>
   </div>
   <div class="wrap">
@@ -494,21 +499,14 @@ body::after, .grain { display: none !important; } /* no film grain */
     revealEls.forEach(el => io.observe(el));
   } else revealEls.forEach(el => el.classList.add("in"));
 
+  if (reduce) document.querySelectorAll(".hero-clip video").forEach(v => { v.removeAttribute("autoplay"); v.pause(); v.controls = true; });
+
   // ---------- pointer effects (desktop only) ----------
   if (fine && !reduce) {
     const glow = document.getElementById("glow");
     let gx = innerWidth / 2, gy = innerHeight / 2, cx = gx, cy = gy;
     addEventListener("pointermove", e => { gx = e.clientX; gy = e.clientY; }, { passive: true });
     (function loop() { cx += (gx - cx) * .12; cy += (gy - cy) * .12; glow.style.transform = "translate(" + cx + "px," + cy + "px)"; requestAnimationFrame(loop); })();
-
-    // hero phones follow the cursor
-    const tilt = document.getElementById("tilt");
-    document.querySelector(".hero").addEventListener("pointermove", e => {
-      const r = e.currentTarget.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-      tilt.style.transform = "rotateY(" + x * 14 + "deg) rotateX(" + -y * 10 + "deg)";
-    });
-    document.querySelector(".hero").addEventListener("pointerleave", () => tilt.style.transform = "");
 
     // card tilt + spotlight
     document.querySelectorAll(".tilt").forEach(card => {
