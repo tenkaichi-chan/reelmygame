@@ -7,11 +7,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Bagu: channel analytics for YouTube, Instagram and Twitch</title>
+<title>Bagu: turn gameplay into captioned Shorts, in your browser</title>
 <meta property="og:site_name" content="Bagu">
-<meta name="description" content="Bagu shows creators what is working: real YouTube numbers, Instagram and Twitch stats, competitor uploads and weekly reports, plus AI ideas for what to post next. Free plan.">
-<meta property="og:title" content="Bagu: know what your channel is telling you">
-<meta property="og:description" content="Analytics for YouTube, Instagram and Twitch creators. Free plan.">
+<meta name="description" content="Drop in a gameplay recording and get captioned vertical clips for Shorts, TikTok and Reels, made in your browser with no upload. Try free, no account. Plus channel analytics in Bagu Studio.">
+<meta property="og:title" content="Bagu: gameplay in, Shorts out">
+<meta property="og:description" content="Captioned vertical clips from your gameplay, made in your browser. Try free, no account.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://bagu.in/">
 <meta property="og:image" content="https://bagu.in/og.png?v=4">
@@ -65,83 +65,51 @@ body::after, .grain { display: none !important; } /* no film grain */
 <header class="bn bn-overlay" id="nav">
   <div class="bn-in">
     <a class="bn-logo" href="/" aria-label="Bagu home"><img src="/logo-mark.svg?v=4" alt="" width="26" height="26"><span>Bagu</span></a>
-    <nav class="bn-products" aria-label="Products"><a href="/studio">Studio</a><a href="/try">Clips</a></nav>
-    <nav class="bn-links" aria-label="Main"><a href="/#pricing">Pricing</a><a href="/guides/">Guides</a><a href="/login" data-acct>Log in</a><a class="bn-cta" href="/studio/signup">Start free</a></nav>
+    <nav class="bn-products" aria-label="Products"><a href="/try">Clips</a><a href="/studio">Studio</a></nav>
+    <nav class="bn-links" aria-label="Main"><a href="/#pricing">Pricing</a><a href="/guides/">Guides</a><a href="/login" data-acct>Log in</a><a class="bn-cta" href="/try">Try free, no account</a></nav>
     <details class="bn-menu"><summary aria-label="Menu"><i></i><i></i><i></i></summary>
-      <div class="bn-sheet"><a href="/">Bagu Clips</a><a href="/studio">Bagu Studio</a><a href="/#pricing">Pricing</a><a href="/guides/">Guides</a><a href="/login" data-acct>Log in</a><a class="bn-cta" href="/studio/signup">Start free</a></div>
+      <div class="bn-sheet"><a href="/try">Bagu Clips</a><a href="/studio">Bagu Studio</a><a href="/#pricing">Pricing</a><a href="/guides/">Guides</a><a href="/login" data-acct>Log in</a><a class="bn-cta" href="/try">Try free, no account</a></div>
     </details>
   </div>
 </header>
-<div class="sticky-cta" id="stickyCta"><a class="btn" href="/studio/signup">Start free <span class="arr">→</span></a></div>
+<div class="sticky-cta" id="stickyCta"><a class="btn" href="/try">Try free, no account <span class="arr">→</span></a></div>
 
 <header class="hero" id="top">
   <div class="hero-aurora" id="heroAurora" data-stops="#312e81,#6366f1,#818cf8" aria-hidden="true"></div>
   <div class="wrap">
     <div>
-      <a class="pill fade-up" style="--d:.05s" href="/studio/signup"><b>FREE</b><span class="shiny">Connect a channel in a minute, read-only</span> <span aria-hidden="true">→</span></a>
-      <h1>
-        <span class="ln"><span style="--d:.15s">Your channel,</span></span>
-        <span class="ln"><span class="grad" style="--d:.3s">read.</span></span>
-        <span class="ln"><span style="--d:.45s"><span class="strike">Not guessed.</span></span></span>
+      <a class="pill fade-up" style="--d:.05s" href="/try"><b>FREE</b><span class="shiny">Nothing uploaded, runs in your browser</span> <span aria-hidden="true">→</span></a>
+      <h1 style="font-size:clamp(38px,4.8vw,66px)">
+        <span class="ln"><span style="--d:.15s">Gameplay in.</span></span>
+        <span class="ln"><span class="grad" style="--d:.3s">Shorts out.</span></span>
       </h1>
       <p class="site-url fade-up" style="--d:.55s">bagu.in</p>
-      <p class="rot-line fade-up" style="--d:.6s">Analytics for <span class="rot" data-rotate data-words="YouTube|Instagram|Twitch">YouTube</span></p>
-      <p class="lede fade-up" style="--d:.7s">See your real numbers, what your rivals are posting and <b>what to make next</b>. Bagu turns your stats into plain answers, ideas and weekly reports.</p>
+      <p class="lede fade-up" style="--d:.7s">Drop in a gameplay recording and get <b>captioned vertical clips</b> for Shorts, TikTok and Reels. Made in your browser, so your video is never uploaded.</p>
       <div class="ctas fade-up" style="--d:.85s">
-        <a class="btn magnetic" href="/studio/signup">Start free <span class="arr">→</span></a>
-        <a class="btn ghost magnetic" href="/try">Try a clip, no sign-up</a>
+        <a class="btn magnetic" href="/try">Try free, no account <span class="arr">→</span></a>
+        <a class="btn ghost magnetic" href="#examples">See real clips</a>
       </div>
-      <div class="trust fade-up" style="--d:1s"><span>Official YouTube APIs</span><span>Read-only access</span><span>Free plan</span></div>
+      <div class="trust fade-up" style="--d:1s"><span>First clip needs no account</span><span>5 a month with a free account</span><span>No upload</span></div>
     </div>
-    <div class="phone-stage hero-shot" aria-hidden="true">
-      <div class="phone-tilt" id="tilt"><img class="hero-entrance" style="--d:.5s" src="/studio-dashboard.png" width="1280" height="720" alt=""></div>
+    <div class="phone-stage hero-shot" style="height:auto">
+      <div class="phone-tilt" id="tilt"><video class="ex-v hero-entrance" style="--d:.5s;display:block;width:min(100%,270px);aspect-ratio:9/16;object-fit:cover;margin:0 auto;border-radius:22px;box-shadow:inset 0 0 0 1px var(--line),0 40px 90px -30px color-mix(in srgb,var(--hot) 55%,transparent)" muted loop playsinline preload="none" poster="/examples/clip-1.jpg" aria-label="Example clip made by Bagu"><source src="/examples/clip-1.mp4" type="video/mp4"></video></div>
     </div>
   </div>
   <div class="wrap">
     <div class="stats">
-      <div class="stat reveal" style="--d:0s"><div class="n"><span class="count" data-to="3">0</span></div><p>Platforms: YouTube, Instagram and Twitch</p></div>
-      <div class="stat reveal" style="--d:.08s"><div class="n">Daily</div><p>Fresh numbers synced from the official APIs</p></div>
-      <div class="stat reveal" style="--d:.16s"><div class="n"><span class="count" data-to="30">0</span></div><p>Competitors you can track on Agency</p></div>
-      <div class="stat reveal" style="--d:.24s"><div class="n"><span class="count" data-to="0">0</span><small>passwords</small></div><p>Read-only sign-in, we never see yours</p></div>
+      <div class="stat reveal" style="--d:0s"><div class="n">9:16</div><p>Vertical clips with a hook caption</p></div>
+      <div class="stat reveal" style="--d:.08s"><div class="n">No upload</div><p>Your video stays on your computer</p></div>
+      <div class="stat reveal" style="--d:.16s"><div class="n">5</div><p>Free clips a month with a free account</p></div>
+      <div class="stat reveal" style="--d:.24s"><div class="n">60s</div><p>Longest clip on paid plans</p></div>
     </div>
   </div>
 </header>
 
 <div class="marquee" aria-hidden="true">
   <div class="marquee-track" id="marquee">
-    <span>Subscribers</span><span>Watch time</span><span>Top videos</span><span>Competitor uploads</span><span>Best upload day</span><span>Video ideas</span><span>Title ideas</span><span>Weekly reports</span>
+    <span>Gameplay clips</span><span>Captions</span><span>Smart crop</span><span>Stream VODs</span><span>Playtests</span><span>Shorts</span><span>TikTok</span><span>Reels</span>
   </div>
 </div>
-
-<section id="studio">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <p class="eyebrow">What you get</p>
-      <h2 data-scroll-reveal>Everything your channel <span class="grad">is telling you.</span></h2>
-      <p>Bagu reads your YouTube channel through the official APIs, adds public Instagram and Twitch stats, and turns it all into numbers, answers and ideas you can act on. Read-only, with a free plan.</p>
-    </div>
-    <figure class="reveal" style="margin:0 0 16px"><img src="/studio-dashboard.png" width="1280" height="720" loading="lazy" alt="Bagu dashboard with subscribers, views, watch time and daily charts for a sample channel" style="width:100%;height:auto;border-radius:24px;box-shadow:inset 0 0 0 1px var(--line),0 30px 80px -30px color-mix(in srgb, var(--hot) 45%, transparent)"></figure>
-    <div class="bento" style="grid-auto-rows:auto">
-      <article class="bento-card reveal" style="--d:0s"><div><span class="tag">Ideas and scripts</span><h3>Never stare at a blank page</h3><p>Video ideas, titles and full scripts built for your niche.</p></div></article>
-      <article class="bento-card reveal" style="--d:.08s"><div><span class="tag">Analytics</span><h3>Real numbers</h3><p>Subscribers, views, watch time and top videos, plus Instagram and Twitch stats.</p></div></article>
-      <article class="bento-card reveal" style="--d:.14s"><div><span class="tag">Competitors and reports</span><h3>Know your rivals</h3><p>Track competitor uploads and get weekly reports you can share.</p></div></article>
-      <article class="bento-card reveal" style="--d:.2s"><div><span class="tag">Free plan</span><h3>Start in a minute</h3><p>Connect a channel with read-only access.</p></div><a class="btn magnetic" href="/studio/signup">Open Studio <span class="arr">→</span></a></article>
-    </div>
-  </div>
-</section>
-
-<section id="for">
-  <div class="wrap">
-    <p class="eyebrow reveal">Also in Bagu: Clips</p>
-    <h2 class="reveal">Gameplay in. <span class="grad">Shorts out.</span></h2>
-    <p class="reveal" style="color:var(--muted);max-width:60ch;margin:0 0 28px">Every plan also includes Bagu Clips: drop in a gameplay recording and get captioned vertical clips for Shorts and TikTok, made in your browser. <a href="/try" style="color:var(--hot)">Try Clips free →</a></p>
-    <div class="for-grid">
-      <article class="for-card reveal"><img src="/examples/clip-1.jpg" alt="" loading="lazy"><div><h3>Streamers</h3><p>Turn a three-hour VOD into Shorts for the days you don't stream. No scrubbing through the whole thing.</p></div></article>
-      <article class="for-card reveal" style="--d:.08s"><img src="/examples/clip-2.jpg" alt="" loading="lazy"><div><h3>Game creators</h3><p>Playtests and dev builds become clips that show people your game is fun, while you keep building it.</p></div></article>
-      <article class="for-card reveal" style="--d:.16s"><img src="/examples/clip-3.jpg" alt="" loading="lazy"><div><h3>Friends who play together</h3><p>Record the session, drop it in, and share the wildest moments with the group.</p></div></article>
-    </div>
-  </div>
-</section>
 
 <section id="examples">
   <div class="wrap">
@@ -261,7 +229,7 @@ body::after, .grain { display: none !important; } /* no film grain */
       </article>
       <article class="bento-card wide reveal" style="--d:.26s">
         <div class="bignum"><span class="grad">5</span> free clips <small style="font-size:.4em;color:var(--muted)">every month</small></div>
-        <div><span class="tag">No account to start</span><h3>Try it right now</h3><p>Open the tool and run the sample video, or drop in your own recording. Your first clip needs no account; a free account gives you 5 a month. Pro adds more clips (unlimited on yearly) without the watermark.</p></div>
+        <div><span class="tag">No account to start</span><h3>Try it right now</h3><p>Open the tool and run the sample video, or drop in your own recording. Your first clip needs no account; a free account gives you 5 a month. Pro has unlimited clips a month without the watermark.</p></div>
       </article>
     </div>
   </div>
@@ -303,6 +271,36 @@ body::after, .grain { display: none !important; } /* no film grain */
 
 
 
+<section id="for">
+  <div class="wrap">
+    <p class="eyebrow reveal">Who it is for</p>
+    <h2 class="reveal">Made for people who <span class="grad">record games.</span></h2>
+    <p class="reveal" style="color:var(--muted);max-width:60ch;margin:0 0 28px">Long recording, no time to edit. <a href="/try" style="color:var(--hot)">Try Clips free →</a></p>
+    <div class="for-grid">
+      <article class="for-card reveal"><img src="/examples/clip-1.jpg" alt="" loading="lazy"><div><h3>Streamers</h3><p>Turn a three-hour VOD into Shorts for the days you don't stream. No scrubbing through the whole thing.</p></div></article>
+      <article class="for-card reveal" style="--d:.08s"><img src="/examples/clip-2.jpg" alt="" loading="lazy"><div><h3>Game creators</h3><p>Playtests and dev builds become clips that show people your game is fun, while you keep building it.</p></div></article>
+      <article class="for-card reveal" style="--d:.16s"><img src="/examples/clip-3.jpg" alt="" loading="lazy"><div><h3>Friends who play together</h3><p>Record the session, drop it in, and share the wildest moments with the group.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section id="studio">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">Also in Bagu: Studio analytics</p>
+      <h2 data-scroll-reveal>Everything your channel <span class="grad">is telling you.</span></h2>
+      <p>Bagu reads your YouTube channel through the official APIs, adds public Instagram and Twitch stats, and turns it all into numbers, answers and ideas you can act on. Read-only, with a free plan.</p>
+    </div>
+    <figure class="reveal" style="margin:0 0 16px"><img src="/studio-dashboard.png" width="1280" height="720" loading="lazy" alt="Bagu dashboard with subscribers, views, watch time and daily charts for a sample channel" style="width:100%;height:auto;border-radius:24px;box-shadow:inset 0 0 0 1px var(--line),0 30px 80px -30px color-mix(in srgb, var(--hot) 45%, transparent)"></figure>
+    <div class="bento" style="grid-auto-rows:auto">
+      <article class="bento-card reveal" style="--d:0s"><div><span class="tag">Ideas and scripts</span><h3>Never stare at a blank page</h3><p>Video ideas, titles and full scripts built for your niche.</p></div></article>
+      <article class="bento-card reveal" style="--d:.08s"><div><span class="tag">Analytics</span><h3>Real numbers</h3><p>Subscribers, views, watch time and top videos, plus Instagram and Twitch stats.</p></div></article>
+      <article class="bento-card reveal" style="--d:.14s"><div><span class="tag">Competitors and reports</span><h3>Know your rivals</h3><p>Track competitor uploads and get weekly reports you can share.</p></div></article>
+      <article class="bento-card reveal" style="--d:.2s"><div><span class="tag">Free plan</span><h3>Start in a minute</h3><p>Connect a channel with read-only access.</p></div><a class="btn magnetic" href="/studio/signup">Open Studio <span class="arr">→</span></a></article>
+    </div>
+  </div>
+</section>
+
 <section id="pricing">
   <div class="wrap">
     <div class="sec-head reveal">
@@ -310,6 +308,7 @@ body::after, .grain { display: none !important; } /* no film grain */
       <h2 data-scroll-reveal>One plan. <span class="grad">Clips and Studio.</span></h2>
       <p>Every paid plan unlocks both Bagu Clips and Bagu Studio with one licence key. Start free; cancel anytime.</p>
     </div>
+    <p class="reveal" id="founding" style="max-width:60ch;margin:0 auto 24px;padding:16px 20px;border:1px solid var(--hot);border-radius:16px;text-align:center"><b>Founding offer:</b> Starter for <b>$5 a month</b> (normally $12.99) for the first 10 users, in return for an honest testimonial.<br><a class="btn" style="margin:12px 0 10px" href="https://sehbag.gumroad.com/l/bagu/FOUNDING5?wanted=true&amp;option=LrA5XLpj-Rdic2oO1al96g%3D%3D&amp;recurrence=monthly">Get Starter for $5</a><br><small style="color:var(--muted)">Problem with the link? <!--email_off--><a href="mailto:sehbag11@gmail.com?subject=Founding%20offer" style="color:var(--hot)">Email sehbag11@gmail.com</a><!--/email_off-->.</small></p>
     <div class="billing reveal" role="group" aria-label="Billing period">
       <span class="pill-bg" aria-hidden="true"></span>
       <button type="button" id="billMonthly" aria-pressed="true">Monthly</button>
@@ -317,7 +316,6 @@ body::after, .grain { display: none !important; } /* no film grain */
     </div>
     <div class="plans four">
       <article class="card plan tilt reveal" style="--d:0s">
-        <span class="soon live">Live now</span>
         <h3>Free</h3>
         <div class="price">$0 <small>/ forever</small></div>
         <ul>
@@ -331,8 +329,8 @@ body::after, .grain { display: none !important; } /* no film grain */
       <article class="card plan tilt reveal" style="--d:.08s" data-tier="starter">
         
         <h3>Starter</h3>
-        <div class="price"><span class="amt" data-amt></span> <small data-per></small></div>
-        <p class="fine" data-fine></p>
+        <div class="price"><span class="amt" data-amt>$12.99</span> <small data-per>/ month</small></div>
+        <p class="fine" data-fine>Or $119.88 a year ($9.99 a month).</p>
         <ul>
           <li><span><b>Clips:</b> 30 clips a month, no watermark</span></li>
           <li><span>Need more? 10 extra clips for $2.99</span></li>
@@ -344,10 +342,10 @@ body::after, .grain { display: none !important; } /* no film grain */
       <article class="card plan pro tilt reveal" style="--d:.16s" data-tier="pro">
         <span class="soon">Most popular</span>
         <h3>Pro</h3>
-        <div class="price"><span class="amt" data-amt></span> <small data-per></small></div>
-        <p class="fine" data-fine></p>
+        <div class="price"><span class="amt" data-amt>$24.99</span> <small data-per>/ month</small></div>
+        <p class="fine" data-fine>Or $239.88 a year ($19.99 a month).</p>
         <ul>
-          <li><span><b>Clips:</b> unlimited clips, no watermark</span></li>
+          <li><span><b>Clips:</b> unlimited clips a month, no watermark</span></li>
           <li><span>Up to 8 clips per video, 60 seconds each</span></li>
           <li><span><b>Studio:</b> 3 channels, 200 AI ideas and 150 AI scripts a month</span></li>
           <li><span>10 competitors, advanced reports, 2 team members</span></li>
@@ -357,8 +355,8 @@ body::after, .grain { display: none !important; } /* no film grain */
       <article class="card plan tilt reveal" style="--d:.24s" data-tier="agency">
         
         <h3>Agency</h3>
-        <div class="price"><span class="amt" data-amt></span> <small data-per></small></div>
-        <p class="fine" data-fine></p>
+        <div class="price"><span class="amt" data-amt>$59.99</span> <small data-per>/ month</small></div>
+        <p class="fine" data-fine>Or $599.88 a year ($49.99 a month).</p>
         <ul>
           <li><span><b>Clips:</b> unlimited clips, no watermark</span></li>
           <li><span>Every caption style</span></li>
@@ -373,6 +371,16 @@ body::after, .grain { display: none !important; } /* no film grain */
   </div>
 </section>
 
+<section id="about">
+  <div class="wrap reveal">
+    <div class="sec-head">
+      <h2>Who built this</h2>
+      <p>Bagu is built by the maker of GUY CLASH, a Roblox game. The example clips on this page come from that game. Bagu is new, so there are no testimonials here yet.</p>
+      <p>Question, bug or idea? Email <!--email_off--><a href="mailto:sehbag11@gmail.com" style="color:var(--hot)">sehbag11@gmail.com</a><!--/email_off-->.</p>
+    </div>
+  </div>
+</section>
+
 <section id="faq">
   <div class="wrap">
     <div class="sec-head reveal">
@@ -380,11 +388,7 @@ body::after, .grain { display: none !important; } /* no film grain */
       <h2 data-scroll-reveal>Questions</h2>
     </div>
     <div class="faq">
-      <details class="reveal" style="--d:0s" open>
-        <summary>What does Bagu track? <span class="pm" aria-hidden="true"></span></summary>
-        <div class="ans">Your YouTube channel's subscribers, views, watch time and top videos (read-only, through Google's official APIs), public Instagram and Twitch stats from just a username, and the uploads of competitors you choose. Bagu turns that into weekly reports, video ideas, titles and scripts.</div>
-      </details>
-      <details class="reveal" style="--d:.03s">
+      <details class="reveal" style="--d:.03s" open>
         <summary>What kind of footage works best for Clips? <span class="pm" aria-hidden="true"></span></summary>
         <div class="ans">Any screen recording of your game: playtests, stream VODs or a session you capture yourself. Longer recordings give us more moments to pick from. We recommend at least 10 minutes of real play.</div>
       </details>
@@ -395,6 +399,10 @@ body::after, .grain { display: none !important; } /* no film grain */
       <details class="reveal" style="--d:.12s">
         <summary>Can I post the clips on YouTube Shorts and TikTok? <span class="pm" aria-hidden="true"></span></summary>
         <div class="ans">Yes. Clips export at 9:16 with captions burned in and stay under 60 seconds, so they fit both platforms. You own the footage you use and the clips we make from it.</div>
+      </details>
+      <details class="reveal" style="--d:0s">
+        <summary>What does Bagu track? <span class="pm" aria-hidden="true"></span></summary>
+        <div class="ans">Your YouTube channel's subscribers, views, watch time and top videos (read-only, through Google's official APIs), public Instagram and Twitch stats from just a username, and the uploads of competitors you choose. Bagu turns that into weekly reports, video ideas, titles and scripts.</div>
       </details>
       <details class="reveal" style="--d:.15s">
         <summary>How do the plans work, and can I cancel? <span class="pm" aria-hidden="true"></span></summary>
@@ -415,10 +423,10 @@ body::after, .grain { display: none !important; } /* no film grain */
 <section class="final">
   <div class="wrap reveal-scale final-card">
     <div class="final-aurora" data-aurora data-height=".62" data-stops="#c7d2fe,#818cf8,#4f46e5" aria-hidden="true"></div>
-    <span class="final-badge"><span class="dot"></span>Free plan · read-only access</span>
-    <h2>Stop guessing.<br><span class="grad">Start growing.</span></h2>
-    <p>Connect your channel free and see what is working in a minute. Upgrade when you want more.</p>
-    <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap"><a class="btn magnetic" href="/studio/signup">Start free <span class="arr">→</span></a><a class="btn ghost magnetic" href="#pricing">See plans</a></div>
+    <span class="final-badge"><span class="dot"></span>Free plan · nothing uploaded</span>
+    <h2>Stop scrubbing.<br><span class="grad">Start posting.</span></h2>
+    <p>Drop in a recording and see your first clip. No account needed for that one.</p>
+    <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap"><a class="btn magnetic" href="/try">Try free, no account <span class="arr">→</span></a><a class="btn ghost magnetic" href="#pricing">See plans</a></div>
   </div>
 </section>
 
@@ -485,18 +493,6 @@ body::after, .grain { display: none !important; } /* no film grain */
     }), { threshold: 0.15, rootMargin: "0px 0px -40px 0px" });
     revealEls.forEach(el => io.observe(el));
   } else revealEls.forEach(el => el.classList.add("in"));
-
-  // ---------- count-up stats ----------
-  const counters = document.querySelectorAll(".count");
-  const cio = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(en => {
-    if (!en.isIntersecting) return;
-    cio.unobserve(en.target);
-    const el = en.target, to = +el.dataset.to;
-    if (reduce || to === 0) { el.textContent = to; return; }
-    const t0 = performance.now(), dur = 1400;
-    (function step(t) { const p = Math.min(1, (t - t0) / dur); el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); })(t0);
-  }), { threshold: .6 }) : null;
-  counters.forEach(c => cio ? cio.observe(c) : (c.textContent = c.dataset.to));
 
   // ---------- pointer effects (desktop only) ----------
   if (fine && !reduce) {
@@ -600,7 +596,7 @@ body::after, .grain { display: none !important; } /* no film grain */
       const apply = () => {
         amt.textContent = "$" + price.toFixed(2);
         c.querySelector("[data-per]").textContent = b === "monthly" ? "/ month" : "/ year";
-        c.querySelector("[data-fine]").textContent = b === "monthly" ? "Billed monthly." : "That's $" + (price / 12).toFixed(2) + " a month, billed yearly.";
+        c.querySelector("[data-fine]").textContent = b === "monthly" ? "Or $" + PRICES.yearly[t].toFixed(2) + " a year ($" + (PRICES.yearly[t] / 12).toFixed(2) + " a month)." : "That's $" + (price / 12).toFixed(2) + " a month, billed yearly.";
         amt.classList.remove("flip");
       };
       if (animate && !reduce) { amt.classList.add("flip"); setTimeout(apply, 180); } else apply();

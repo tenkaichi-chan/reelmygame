@@ -1104,7 +1104,7 @@ body .bm-progress { background: var(--hot); box-shadow: none; }
     if (left <= 0) {
       return say($("msg2"), pro.active
         ? "You've used all " + pro.quota + " Pro clips for this month. They reset on " + resetDay() + "."
-        : "You've used your " + FREE_MONTHLY + " free clips this month. They reset on " + resetDay() + ", or go Pro for more (yearly Pro is unlimited).", "err");
+        : "You've used your " + FREE_MONTHLY + " free clips this month. They reset on " + resetDay() + ", or go Pro for unlimited clips.", "err");
     }
     let limitNote = "";
     if (list.length > left) {
