@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Page not found · Bagu</title>
 <meta property="og:site_name" content="Bagu">
-<meta name="theme-color" content="#07080d">
+<meta name="theme-color" content="#0f0f0f">
 <link rel="icon" href="/favicon.ico?v=4" sizes="48x48">
 <link rel="icon" href="/favicon.svg?v=4" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4">
@@ -18,12 +18,11 @@
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--fg); font-family: "Inter", system-ui, sans-serif; overflow-x: hidden; }
 body.bn-page > main { min-height: 70vh; display: grid; align-content: center; justify-items: center; text-align: center; padding-bottom: 40px; }
-body::before { content: ""; position: fixed; width: 60vmax; height: 60vmax; border-radius: 50%; background: var(--hot); filter: blur(120px); opacity: .25; top: -30vmax; right: -20vmax; z-index: -1; }
-.code { font-family: "Archivo", system-ui, sans-serif; font-size: clamp(6rem, 24vw, 12rem); line-height: .9; background: linear-gradient(100deg, var(--cta), var(--hot) 55%, var(--hot-2)); -webkit-background-clip: text; background-clip: text; color: transparent; animation: glitch 2.4s steps(1) infinite; }
+.code { font-family: "Archivo", system-ui, sans-serif; font-size: clamp(6rem, 24vw, 12rem); line-height: .9; font-weight: 800; font-variation-settings: "wdth" 125; background: linear-gradient(90deg, #818cf8, color-mix(in srgb, #818cf8 45%, #22d3ee)); -webkit-background-clip: text; background-clip: text; color: transparent; animation: glitch 2.4s steps(1) infinite; }
 @keyframes glitch { 0%, 92%, 100% { transform: none; } 94% { transform: translate(-4px, 2px) skewX(-6deg); } 96% { transform: translate(4px, -2px) skewX(6deg); } }
-main h1 { font-family: "Archivo", system-ui, sans-serif; text-transform: uppercase; font-size: clamp(1.6rem, 5vw, 2.4rem); margin: 12px 0 10px; }
+main h1 { font-family: "Archivo", system-ui, sans-serif; font-size: clamp(1.6rem, 5vw, 2.4rem); margin: 12px 0 10px; }
 main p { color: var(--muted); margin: 0 0 28px; font-size: 1.05rem; }
-main small { display: block; font-family: "JetBrains Mono", monospace; color: var(--muted); margin-bottom: 26px; letter-spacing: .08em; }
+main small { display: block; color: var(--muted); margin-bottom: 26px; }
 main a { display: inline-block; font-family: "Archivo", system-ui, sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; padding: 15px 26px; border-radius: 14px; background: var(--cta); color: var(--cta-ink); text-decoration: none; transition: transform .3s; }
 main a:hover { transform: translateY(-3px); }
 main a:focus-visible { outline: 3px solid var(--fg); outline-offset: 3px; }
@@ -44,6 +43,7 @@ h1, h2 { font-variation-settings: "wdth" 112; font-weight: 800; }
 </style>
 <script src="/stats.js" defer></script>
 <link rel="stylesheet" href="/site-chrome.css?v=4">
+<link rel="stylesheet" href="/studio-look.css?v=1">
 </head>
 <body class="bn-page">
 <header class="bn">
@@ -61,7 +61,7 @@ h1, h2 { font-variation-settings: "wdth" 112; font-weight: 800; }
   <h1>You fell off the map</h1>
   <small>RESPAWNING AT CHECKPOINT…</small>
   <p>This page doesn't exist. The good stuff is back on the main page.</p>
-  <a href="/">Back to Bagu</a>
+  <a class="btn" href="/">Back to Bagu</a>
 </main>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "bee69d7075a047c7b3cee9149efa8fa6"}'></script>
 <footer class="bf">
