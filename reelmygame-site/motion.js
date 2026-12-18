@@ -32,6 +32,13 @@
     }
   }
 
+  // ---- questions grow open and closed (the phone menu hangs outside its box, so it is left alone) ----
+  const css = d.createElement("style");
+  css.textContent = "@supports (interpolate-size:allow-keywords){details:not(.bn-menu){interpolate-size:allow-keywords}"
+    + "details:not(.bn-menu)::details-content{height:0;overflow:clip;transition:height .3s ease,content-visibility .3s allow-discrete}"
+    + "details:not(.bn-menu)[open]::details-content{height:auto}}";
+  d.head.appendChild(css);
+
   // ---- desktop: buttons lean toward the mouse (max 6px; styles.css already eases transform and presses on :active).
   // The homepage's .magnetic buttons and .tilt cards have their own effects, so they are left alone. ----
   if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
