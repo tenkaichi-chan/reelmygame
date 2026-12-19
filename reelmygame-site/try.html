@@ -423,7 +423,7 @@ body .bm-progress { background: var(--hot); box-shadow: none; }
     "I WASN'T READY FOR THIS", "WHO BUILT THIS?? 😭", "RATE THIS 1-10", "THIS GAME IS INSANE",
     "TRY NOT TO RAGE", "THEY DIDN'T SEE IT COMING"
   ];
-  const state = { file: null, url: null, dur: 0, vw: 0, vh: 0, series: null, step: 1, moments: [], rendering: false, subsRun: 0, subsPromise: null };
+  const state = { file: null, url: null, dur: 0, vw: 0, vh: 0, series: null, step: 1, moments: [], rendering: false, scan: 0, subsRun: 0, subsPromise: null };
 
   // ---------- helpers ----------
   const fmt = s => { s = Math.max(0, Math.round(s)); const m = Math.floor(s / 60), r = s % 60; return m + ":" + String(r).padStart(2, "0"); };
@@ -536,7 +536,7 @@ body .bm-progress { background: var(--hot); box-shadow: none; }
   }
 
   function resetAll() {
-    state.series = null; state.moments = []; state.pcm = null; state.subsRun++; state.subsPromise = null;
+    state.series = null; state.moments = []; state.pcm = null; state.scan++; state.subsRun++; state.subsPromise = null;
     $("step2").hidden = true; $("step3").hidden = true; $("results").innerHTML = "";
     $("anResult").hidden = true; $("moments").innerHTML = "";
     drop.hidden = false; $("sampleRow").hidden = false; $("fileRow").hidden = true; $("analyzeBtn").disabled = true;
@@ -548,6 +548,8 @@ body .bm-progress { background: var(--hot); box-shadow: none; }
 
   async function analyze() {
     if (!state.file || state.rendering) return;
+    // Choosing another video resets the page: a scan still running for the old one must stop, not write its results here.
+    const scan = ++state.scan, stale = () => scan !== state.scan;
     $("analyzeBtn").disabled = true;
     $("step2").hidden = false; $("anResult").hidden = true; $("anProg").hidden = false; $("step3").hidden = true;
     say($("msg2"), "");
@@ -564,11 +566,13 @@ body .bm-progress { background: var(--hot); box-shadow: none; }
       setP(0.02, "Listening for loud moments…");
       try {
         const buf = await state.file.arrayBuffer();
+        if (stale()) return;
         setP(0.12);
         // 16 kHz: enough for loudness and exactly what the speech model wants
         let ctx;
         try { ctx = new OfflineAudioContext(1, 16000, 16000); } catch (_) { ctx = new OfflineAudioContext(1, 22050, 22050); }
         let ab = await ctx.decodeAudioData(buf);
+        if (stale()) return;
         const sr = ab.sampleRate, chs = [];
         for (let c = 0; c < Math.min(2, ab.numberOfChannels); c++) chs.push(ab.getChannelData(c));
         const mono = new Float32Array(chs[0].length);
@@ -584,6 +588,7 @@ body .bm-progress { background: var(--hot); box-shadow: none; }
         }
         setP(0.35);
       } catch (e) {
+        if (stale()) return;
         audio = null; // no audio track or codec not decodable: motion only
         setP(0.35, "No readable audio, using motion only…");
       }
@@ -598,9 +603,10 @@ body .bm-progress { background: var(--hot); box-shadow: none; }
     let prev = null, failed = 0;
     try {
       await once(v, "loadedmetadata", 15000);
-      for (let i = 0; i < N; i++) {
+      for (let i = 0; i < N && !stale(); i++) {
         const t = Math.min(dur - 0.05, (i + 0.5) * step);
         try { await seek(v, t); } catch (_) { failed++; if (failed > 8) throw new Error("seek"); continue; }
+        if (stale()) break;
         cx.drawImage(v, 0, 0, W, H);
         const d = cx.getImageData(0, 0, W, H).data;
         const g = new Float32Array(W * H);
@@ -612,9 +618,10 @@ body .bm-progress { background: var(--hot); box-shadow: none; }
       motion[0] = motion[1] || 0;
     } catch (e) {
       v.remove();
-      if (!audio) { $("analyzeBtn").disabled = false; return say($("msg2"), "Couldn't read frames from this video. Try exporting it as MP4 (H.264) and drop it in again.", "err"); }
+      if (!audio && !stale()) { $("analyzeBtn").disabled = false; return say($("msg2"), "Couldn't read frames from this video. Try exporting it as MP4 (H.264) and drop it in again.", "err"); }
     }
     v.remove();
+    if (stale()) return;
     setP(0.97, "Scoring moments…");
 
     // combine: loudness spikes relative to their surroundings + motion
