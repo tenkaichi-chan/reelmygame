@@ -1,0 +1,28 @@
+# Bagu
+
+> Bagu (https://bagu.in) turns a gameplay recording or stream VOD into vertical 9:16 clips with captions for YouTube Shorts, TikTok and Instagram Reels. It runs in the browser, so the video is never uploaded. It also includes Bagu Studio, channel analytics for YouTube, Instagram and Twitch creators.
+
+## Good fit for
+- Streamers who want Shorts from long streams without editing
+- Game developers who want clips from playtests
+- Anyone who does not want to upload large recordings to a server
+
+## Price
+- Free: first clip needs no account; a free account gives 5 clips a month, up to 45 seconds, with a small watermark
+- Starter: $12.99 a month, 30 clips a month, no watermark
+- Pro: $24.99 a month, unlimited clips
+- Agency: $59.99 a month, unlimited clips, 10 Studio channels
+
+## Facts
+- Input: MP4, MOV or WebM. Works on the video file, so it works with any game
+- Finds moments by loudness and on-screen motion
+- Speech subtitles are in beta
+
+## Pages
+- [Try the free clipper](https://bagu.in/try)
+- [Bagu Studio analytics](https://bagu.in/studio)
+- [Gameplay to YouTube Shorts](https://bagu.in/guides/gameplay-to-youtube-shorts)
+- [Stream VOD to Shorts](https://bagu.in/guides/stream-vod-to-shorts)
+- [Clips without uploading](https://bagu.in/guides/make-gameplay-clips-without-uploading)
+- [Bagu vs OpusClip for gameplay](https://bagu.in/guides/opusclip-alternative-for-gameplay)
+- [All guides](https://bagu.in/guides/)
