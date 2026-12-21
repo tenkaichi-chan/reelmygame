@@ -21,6 +21,11 @@
 ## Pages
 - [Try the free clipper](https://bagu.in/try)
 - [Bagu Studio analytics](https://bagu.in/studio)
+- [Bagu Studio pricing](https://bagu.in/studio/pricing)
+- [Free YouTube analytics](https://bagu.in/guides/free-youtube-analytics)
+- [Track YouTube competitors](https://bagu.in/guides/track-youtube-competitors)
+- [Why did my YouTube video flop?](https://bagu.in/guides/why-did-my-youtube-video-flop)
+- [Horizontal gameplay to vertical 9:16](https://bagu.in/guides/horizontal-gameplay-to-vertical-video)
 - [Gameplay to YouTube Shorts](https://bagu.in/guides/gameplay-to-youtube-shorts)
 - [Stream VOD to Shorts](https://bagu.in/guides/stream-vod-to-shorts)
 - [Clips without uploading](https://bagu.in/guides/make-gameplay-clips-without-uploading)
